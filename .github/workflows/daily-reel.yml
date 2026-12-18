@@ -1,0 +1,35 @@
+name: Daily Reel
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Really publish to Instagram? (true/false)"
+        default: "false"
+  # Scheduling is OFF until the owner approves. To enable, remove the leading # below.
+  # 12:00 UTC = 5:30 PM IST: renders, then waits and posts at 12:30 UTC = 6:00 PM IST.
+  # schedule:
+  #   - cron: "0 12 * * *"
+permissions:
+  contents: write
+concurrency: daily-reel
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg libcairo2-dev pkg-config
+      - run: pip install -r requirements.txt
+      - run: python -m pipeline.run_daily
+        env:
+          PUBLISH: ${{ github.event.inputs.publish || 'false' }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+      - name: Save history
+        run: |
+          git config user.name "flune-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data logs; git diff --cached --quiet || (git commit -m "Update episode history" && git push)

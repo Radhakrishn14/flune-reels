@@ -1,0 +1,25 @@
+{
+  "id": "ep001",
+  "date": "2026-12-17",
+  "topic": "Gemini Notebook turns notes into a podcast",
+  "title": "Exam syllabus, Bunny and the notes podcast",
+  "approved": false,
+  "facts_verified": true,
+  "sources": [
+    {"url": "https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/", "checked_on": "2026-12-17", "claim": "NotebookLM was renamed Gemini Notebook"},
+    {"url": "https://9to5google.com/2025/04/29/notebooklm-audio-overviews-languages/", "checked_on": "2026-12-17", "claim": "Telugu is a supported Audio Overview language"},
+    {"url": "https://support.google.com/notebooklm/answer/16212820?hl=en", "checked_on": "2026-12-17", "claim": "Audio Overviews can contain inaccuracies"}
+  ],
+  "caption": "Syllabus chusi exam mundhe fever vachinda? 🤒📚\nBunny tension ki Teja oka AI trick cheppadu: nee notes ni podcast laaga vinochu, Telugu lo kooda! 🎧\nFree version ki limits untayi, AI answers ni notes tho check chesko.\nIlaanti useful AI tricks kosam FLUNE DEALS ni follow avvandi! 🔥",
+  "hashtags": ["#FluneDeals", "#TeluguTech", "#AITools", "#StudyTips", "#Tenglish"],
+  "lines": [
+    {"speaker": "bunny", "tenglish": "Orey bro! Ee syllabus chusthe exam mundhe naaku fever vachesthondi!"},
+    {"speaker": "bunny", "tenglish": "Sare... okka chapter chadivi... padukunta..."},
+    {"speaker": "teja", "tenglish": "Arey Bunny! Intha tension enduku? Oka AI tool chupistha, chudu!"},
+    {"speaker": "teja", "tenglish": "Gemini Notebook lo nee notes upload chey. Tarvatha Audio Overview nokku."},
+    {"speaker": "bunny", "tenglish": "Aagu bro! Naa notes ni podcast laaga vinipisthunda? Telugu lo kooda?"},
+    {"speaker": "teja", "tenglish": "Avunu! Free ga vadochu, kaani limits untayi. AI thappulu cheppochu, check chesko."},
+    {"speaker": "teja", "tenglish": "Ilaanti useful tricks kosam FLUNE DEALS ni follow avvandi!"},
+    {"speaker": "bunny", "tenglish": "Follow avvandi bro! Nenu inka padukonu... promise!"}
+  ]
+}

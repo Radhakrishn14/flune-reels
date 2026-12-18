@@ -1,0 +1,11 @@
+{
+  "channel": "flune_deals",
+  "brand": "FLUNE DEALS",
+  "publish_time_ist": "18:00",
+  "publish_time_utc": "12:30",
+  "render_start_utc": "12:00",
+  "max_hashtags": 5,
+  "share_to_feed": true,
+  "video": {"width": 1080, "height": 1920, "fps": 30, "min_seconds": 30, "max_seconds": 45},
+  "characters": {"bunny": "The Student", "teja": "The Tech Expert Friend"}
+}
