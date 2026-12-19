@@ -1,0 +1,34 @@
+name: Local Voices
+# Manual only. Open Telugu voice models that run on the Actions runner itself. No API keys, no tokens, no secrets. Publishes nothing.
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  syspin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.10"}
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg libsndfile1
+      - run: pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
+      - run: pip install espnet espnet_model_zoo soundfile librosa huggingface_hub "numpy<2"
+      - run: python voice_shootout/run_local.py syspin out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: local-syspin, path: out, if-no-files-found: warn}
+  svara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg libsndfile1
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
+      - run: pip install "optimum[openvino]" transformers snac soundfile librosa
+      - run: python voice_shootout/run_local.py svara out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: local-svara, path: out, if-no-files-found: warn}
