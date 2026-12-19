@@ -18,3 +18,11 @@
 ## Needs the owner
 - Meta developer app and Instagram token (never share them in chat).
 - Repository secrets `IG_USER_ID` and `IG_ACCESS_TOKEN`, added in GitHub Settings.
+
+## Episode 02 pipeline (2026-12-19)
+- `stories/ep002.json`: topic Circle to Search for homework help (sources checked 2026-12-19), `approved: false`.
+- `pipeline/gemini_tts.py`: one natural voice file per line from Gemini TTS, key only from secret `GEMINI_API_KEY`. No pitch/speed change. **Untested against the live API until the secret exists.**
+- `studio/v3/render_v3.py` + `studio/v2/audio_v2.py` (story mode): animated 1080x1920 render, lip-sync, SFX, music.
+- `pipeline/qc_episode.py`: automated quality gate (cannot judge Telugu pronunciation).
+- `.github/workflows/episode.yml`: manual only; no schedule.
+- Mechanics test with placeholder audio passed all checks except "voices are real TTS" (by design).

@@ -115,13 +115,26 @@ sfx = np.zeros((N + 2 * SR, 2), np.float32)
 def put(at, x, p=0.0, g=1.0):
     a = int(at * SR); y = pan(x * g, p); n = min(len(y), len(sfx) - a)
     if n > 0 and a >= 0: sfx[a:a + n] += y[:n]
-shots = [0.0] + [max(.1, s - .12) for s in start[1:]]
-EV = dict(shots=shots, kin_text=start[1] + .75, podcast_card=start[1] + 2.0, wow=start[2], sting=TOTAL - 1.25)
-for k, b in enumerate(shots[1:]): put(b - .22, whoosh(), -.5 if k % 2 == 0 else .5, .9)
-for k in range(5): put(.45 + k * .34, step(), -.15, .5)                       # Teja walking in
-put(EV["kin_text"], pop(), 0, 1.0); put(EV["kin_text"] + .12, ding(1568), .2, .7); put(EV["podcast_card"], pop(), .3, .8)
-put(EV["wow"] - .85, riser(.9), 0, .8); put(EV["wow"], boom(), 0, .9); put(EV["wow"] + .05, ding(1976), 0, .35)
-put(EV["sting"], sting(), 0, .7)
+STORY = json.load(open(os.environ["FLUNE_STORY"], encoding="utf-8")) if os.environ.get("FLUNE_STORY") else None
+if STORY:   # story-driven cues (Episode 02+): cuts and events are placed relative to dialogue lines
+    cuts = STORY.get("cuts", [0]); shots = [0.0] + [max(.1, start[c] - .12) for c in cuts if c > 0]
+    EV = {k: start[li] + off for k, (li, off) in STORY["events"].items()}; EV["shots"] = shots; EV["sting"] = TOTAL - 1.25
+    for k, b in enumerate(shots[1:]): put(b - .22, whoosh(), -.5 if k % 2 == 0 else .5, .9)
+    for k in range(5): put(.45 + k * .34, step(), -.15, .5)                       # Teja walking in
+    put(EV["phone_in"], whoosh(.35), .3, .8); put(EV["phone_in"] + .15, pop(), .3, .9)
+    put(EV["hold"], ding(880), 0, .5); put(EV["circle"], riser(.7), .2, .6); put(EV["circle"] + .7, pop(), .2, .9)
+    put(EV["wow"] - .85, riser(.9), 0, .8) if EV["wow"] > .9 else None; put(EV["wow"], boom(), 0, .9); put(EV["wow"] + .05, ding(1976), 0, .35)
+    for j in range(3): put(EV["steps"] + j * .7, pop(), .3, .7); put(EV["steps"] + j * .7 + .08, ding(1318 + 220 * j), .3, .35)
+    put(EV["tip"], pop(), 0, 1.0); put(EV["tip"] + .12, ding(1568), 0, .6)
+    put(EV["sting"], sting(), 0, .7)
+else:
+    shots = [0.0] + [max(.1, s - .12) for s in start[1:]]
+    EV = dict(shots=shots, kin_text=start[1] + .75, podcast_card=start[1] + 2.0, wow=start[2], sting=TOTAL - 1.25)
+    for k, b in enumerate(shots[1:]): put(b - .22, whoosh(), -.5 if k % 2 == 0 else .5, .9)
+    for k in range(5): put(.45 + k * .34, step(), -.15, .5)                       # Teja walking in
+    put(EV["kin_text"], pop(), 0, 1.0); put(EV["kin_text"] + .12, ding(1568), .2, .7); put(EV["podcast_card"], pop(), .3, .8)
+    put(EV["wow"] - .85, riser(.9), 0, .8); put(EV["wow"], boom(), 0, .9); put(EV["wow"] + .05, ding(1976), 0, .35)
+    put(EV["sting"], sting(), 0, .7)
 
 # ---------- music (original, synthesized) ----------
 mus = np.zeros((N, 2), np.float32); beat = 60 / 100
