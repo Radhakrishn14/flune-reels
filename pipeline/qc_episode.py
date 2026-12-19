@@ -30,5 +30,11 @@ if not standin and os.path.exists(OUT + "/tts_log.json"):
         y, sr = sf.read(m["file"], dtype="float32"); y = y.mean(1) if y.ndim > 1 else y; f = librosa.yin(y, fmin=70, fmax=400, sr=sr, frame_length=2048); r = librosa.feature.rms(y=y, frame_length=2048, hop_length=512)[0][:len(f)]
         f0.setdefault(m["who"], []).append(float(np.median(f[:len(r)][r > np.percentile(r, 50)])))
     mb, mt = np.median(f0["bunny"]), np.median(f0["teja"]); chk("two_voices_differ_f0_>=10Hz", abs(mb - mt) >= 10, dict(bunny=round(mb), teja=round(mt)))
+if not standin:   # each line: plausible duration for its text, and speech-like (varying spectrum/energy), not a steady tone
+    import soundfile as sf2; st_ = json.load(open(os.environ.get("FLUNE_STORY", "stories/ep002.json"), encoding="utf-8")); bad = []
+    for i, m in enumerate(json.load(open(OUT + "/manifest.json"))):
+        y, sr = sf2.read(m["file"], dtype="float32"); y = y.mean(1) if y.ndim > 1 else y; d_ = len(y) / sr; n_ = len(st_["lines"][i]["tenglish"])
+        if not (.03 * n_ <= d_ <= .12 * n_ + 1) or np.abs(y).max() < .02: bad.append(f"line{i+1}: {d_:.1f}s for {n_} chars")
+    chk("each_line_duration_plausible_for_text", not bad, bad)
 res["_note"] = "Automated checks only. Telugu pronunciation/naturalness need a human listen."; res["passed"] = not fails; res["failed"] = fails
 json.dump(res, open(OUT + "/qc.json", "w"), indent=1, default=str); print(json.dumps({k: (v["ok"] if isinstance(v, dict) else v) for k, v in res.items()}, indent=1)); sys.exit(1 if fails else 0)

@@ -5,7 +5,7 @@ Usage: python -m pipeline.gemini_tts STORY.json OUTDIR
 - API shape: tries the classic generateContent audio route on several TTS models, then the newer interactions route. Which one works is logged."""
 import base64, json, os, struct, sys, time, wave, urllib.request, urllib.error
 BASE = "https://generativelanguage.googleapis.com/v1beta"
-MODELS = ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts", "gemini-3.8-flash-tts"]
+
 KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 
 def post(url, body, tries=4):
@@ -39,19 +39,20 @@ def to_wav(raw, path):
     with wave.open(path, "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(raw)
 
 def synth(text, style, voice, route):
-    prompt = f"Say in {style}: {text}"
-    if route[0] == "gc":
-        body = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"responseModalities": ["AUDIO"],
+    """route[0]: 'doc' = request shape from Google's current speech-generation page (verbatim transcript in text, delivery in speech_metadata.style,
+    voice name in voiceConfig.voice); 'legacy' = older prebuiltVoiceConfig shape with the style written as 'Say in <style>: text'."""
+    if route[0] == "doc":
+        body = {"contents": [{"role": "user", "parts": [{"text": text, "speech_metadata": {"style": style}}]}],
+                "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"voice": voice}}}}
+    else:
+        body = {"contents": [{"parts": [{"text": f"Say in {style}: {text}"}]}], "generationConfig": {"responseModalities": ["AUDIO"],
                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
-        return post(f"{BASE}/models/{route[1]}:generateContent", body)
-    body = {"model": route[1], "input": [{"type": "user_input", "content": [{"type": "text", "text": prompt}]}],
-            "response_format": {"type": "audio"}, "generation_config": {"speech_config": [{"voice": voice}]}}
-    return post(f"{BASE}/interactions", body)
+    return post(f"{BASE}/models/{route[1]}:generateContent", body)
 
 def main(story_path, out):
     if not KEY: sys.exit("GEMINI_API_KEY is not set (add it as a GitHub Actions secret).")
     st = json.load(open(story_path, encoding="utf-8")); os.makedirs(out + "/raw", exist_ok=True)
-    routes = [("gc", m) for m in MODELS[:2]] + [("ix", MODELS[2])]; good = None; used = {}; log = []
+    routes = [("doc", "gemini-3.8-flash-tts"), ("doc", "gemini-3.8-flash-lite-tts"), ("legacy", "gemini-3.1-flash-tts-preview"), ("legacy", "gemini-2.5-flash-preview-tts")]; good = None; used = {}; log = []
     for i, l in enumerate(st["lines"], 1):
         who = l["speaker"]; cands = [st["voices"][who]] + st.get("voice_fallbacks", {}).get(who, [])
         voice = used.get(who, cands[0]); done = False
