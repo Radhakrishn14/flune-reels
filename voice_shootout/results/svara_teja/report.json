@@ -1,0 +1,152 @@
+{
+ "engine": "svara_teja",
+ "status": "TESTED",
+ "variants": {
+  "teja_candidates": {
+   "ok": true,
+   "lines": [
+    {
+     "cand": "A_te_seed1",
+     "line": 2,
+     "gen_seconds": 119,
+     "sec": 8.96,
+     "sr": 24000,
+     "peak": 0.749,
+     "median_f0_hz": 200
+    },
+    {
+     "cand": "A_te_seed1",
+     "line": 4,
+     "gen_seconds": 128,
+     "sec": 10.07,
+     "sr": 24000,
+     "peak": 0.613,
+     "median_f0_hz": 177
+    },
+    {
+     "cand": "B_te_seed2",
+     "line": 2,
+     "gen_seconds": 114,
+     "sec": 8.87,
+     "sr": 24000,
+     "peak": 0.687,
+     "median_f0_hz": 206
+    },
+    {
+     "cand": "B_te_seed2",
+     "line": 4,
+     "gen_seconds": 127,
+     "sec": 9.9,
+     "sr": 24000,
+     "peak": 0.296,
+     "median_f0_hz": 147
+    },
+    {
+     "cand": "C_te_seed3",
+     "line": 2,
+     "gen_seconds": 119,
+     "sec": 9.3,
+     "sr": 24000,
+     "peak": 0.415,
+     "median_f0_hz": 151
+    },
+    {
+     "cand": "C_te_seed3",
+     "line": 4,
+     "gen_seconds": 108,
+     "sec": 8.45,
+     "sr": 24000,
+     "peak": 0.32,
+     "median_f0_hz": 162
+    },
+    {
+     "cand": "D_ta_male",
+     "line": 2,
+     "gen_seconds": 112,
+     "sec": 8.79,
+     "sr": 24000,
+     "peak": 0.721,
+     "median_f0_hz": 192
+    },
+    {
+     "cand": "D_ta_male",
+     "line": 4,
+     "gen_seconds": 127,
+     "sec": 9.9,
+     "sr": 24000,
+     "peak": 0.806,
+     "median_f0_hz": 195
+    },
+    {
+     "cand": "E_kn_male",
+     "line": 2,
+     "gen_seconds": 115,
+     "sec": 8.96,
+     "sr": 24000,
+     "peak": 0.736,
+     "median_f0_hz": 190
+    },
+    {
+     "cand": "E_kn_male",
+     "line": 4,
+     "gen_seconds": 117,
+     "sec": 9.13,
+     "sr": 24000,
+     "peak": 0.406,
+     "median_f0_hz": 155
+    },
+    {
+     "cand": "F_hi_male",
+     "line": 2,
+     "gen_seconds": 112,
+     "sec": 8.79,
+     "sr": 24000,
+     "peak": 0.702,
+     "median_f0_hz": 183
+    },
+    {
+     "cand": "F_hi_male",
+     "line": 4,
+     "gen_seconds": 117,
+     "sec": 9.13,
+     "sr": 24000,
+     "peak": 0.274,
+     "median_f0_hz": 145
+    }
+   ],
+   "candidates": {
+    "A_te_seed1": {
+     "speaker": "te_male",
+     "seed": 1,
+     "temperature": 0.5
+    },
+    "B_te_seed2": {
+     "speaker": "te_male",
+     "seed": 2,
+     "temperature": 0.5
+    },
+    "C_te_seed3": {
+     "speaker": "te_male",
+     "seed": 3,
+     "temperature": 0.6
+    },
+    "D_ta_male": {
+     "speaker": "ta_male",
+     "seed": 1,
+     "temperature": 0.5
+    },
+    "E_kn_male": {
+     "speaker": "kn_male",
+     "seed": 1,
+     "temperature": 0.5
+    },
+    "F_hi_male": {
+     "speaker": "hi_male",
+     "seed": 1,
+     "temperature": 0.5
+    }
+   }
+  }
+ },
+ "notes": []
+}
