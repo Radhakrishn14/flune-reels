@@ -1,0 +1,48 @@
+name: Voice Shootout
+# Manual only. Generates the same 4-line Bunny/Teja dialogue with each service and uploads WAV + MP3 files. Publishes nothing.
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  gemini:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env: {GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install numpy soundfile librosa
+      - run: python voice_shootout/run.py gemini out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: shootout-gemini, path: out, if-no-files-found: warn}
+  sarvam:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env: {SARVAM_API_KEY: "${{ secrets.SARVAM_API_KEY }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install numpy soundfile librosa
+      - run: python voice_shootout/run.py sarvam out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: shootout-sarvam, path: out, if-no-files-found: warn}
+  parler:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install transformers sentencepiece soundfile librosa "git+https://github.com/huggingface/parler-tts.git"
+      - run: python voice_shootout/run.py parler out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: shootout-parler, path: out, if-no-files-found: warn}
