@@ -6,47 +6,160 @@
  "approved": false,
  "facts_verified": true,
  "sources": [
-  {"url": "https://support.google.com/android/answer/14508957?hl=en", "checked_on": "2026-12-19", "claim": "Touch and hold the Home button or navigation handle to start Circle to Search; then circle, highlight, scribble or tap on screen; results show in the lower half; basic feature needs Pixel 6 or later or select Android phones"},
-  {"url": "https://techcrunch.com/2024/05/14/circle-to-search-is-now-a-better-homework-helper", "checked_on": "2026-12-19", "claim": "Circle to Search shows step-by-step instructions for math problems (symbolic formulas, diagrams, graphs) on supported Android phones and tablets"}
+  {
+   "url": "https://support.google.com/android/answer/14508957?hl=en",
+   "checked_on": "2026-12-19",
+   "claim": "Touch and hold the Home button or navigation handle to start Circle to Search; then circle, highlight, scribble or tap on screen; results show in the lower half; basic feature needs Pixel 6 or later or select Android phones"
+  },
+  {
+   "url": "https://techcrunch.com/2024/05/14/circle-to-search-is-now-a-better-homework-helper",
+   "checked_on": "2026-12-19",
+   "claim": "Circle to Search shows step-by-step instructions for math problems (symbolic formulas, diagrams, graphs) on supported Android phones and tablets"
+  }
  ],
- "voices": {"bunny": "Puck", "teja": "Sadaltager"},
- "voice_fallbacks": {"bunny": ["Fenrir", "Sadachbia"], "teja": ["Charon", "Achird"]},
+ "voices": {
+  "bunny": "svara te_male (expressive tags, tempo x1.15, pitch x1.06)",
+  "teja": "svara te_male seed 1, unprocessed (candidate A)"
+ },
  "caption": "Math problem artham kaaledha? 😵📱\nBunny tension lo unte Teja oka trick cheppadu: problem ni circle chesthe step-by-step help vasthundi (supported Android phones lo).\nAnni phones lo raadu, and answer ni nuvve ontariga try chesi tarvaata check chesko ✅\nIlaanti useful AI tricks kosam FLUNE DEALS ni follow avvandi! 🔥",
- "hashtags": ["#FluneDeals", "#TeluguTech", "#CircleToSearch", "#StudyTips", "#Tenglish"],
- "events": {"phone_in": [1, 0.8], "hold": [2, 0.0], "circle": [3, 0.6], "wow": [4, 0.0], "steps": [4, 1.0], "tip": [7, 0.9]},
- "cuts": [0, 1, 4, 5, 7],
+ "hashtags": [
+  "#FluneDeals",
+  "#TeluguTech",
+  "#CircleToSearch",
+  "#StudyTips",
+  "#Tenglish"
+ ],
+ "events": {
+  "phone_in": [
+   1,
+   0.8
+  ],
+  "hold": [
+   1,
+   3.0
+  ],
+  "circle": [
+   2,
+   0.5
+  ],
+  "wow": [
+   3,
+   0.0
+  ],
+  "steps": [
+   3,
+   1.0
+  ],
+  "tip": [
+   6,
+   0.9
+  ]
+ },
+ "cuts": [
+  0,
+  1,
+  3,
+  4,
+  6
+ ],
  "lines": [
-  {"speaker": "bunny", "telugu": "అరేయ్ తేజా! ఈ math problem నాకు అస్సలు అర్థం కావట్లేదు రా... రాత్రంతా చూసినా ఏం లాభం లేదు!",
+  {
+   "speaker": "bunny",
+   "telugu": "అరేయ్ తేజా! ఈ math problem నాకు అస్సలు అర్థం కావట్లేదు రా... రాత్రంతా చూసినా ఏం లాభం లేదు!",
    "tenglish": "Arey Teja! Ee math problem naaku asalu ardham kaavatledu raa... raatrantha chusina em laabham ledu!",
    "style": "a stressed, whiny, panicky young Telugu college student, a little exasperated,",
-   "bunny": {"mood": "panic", "arms": "head"}, "teja": {"mood": "happy", "arms": "rest"}},
-  {"speaker": "teja", "telugu": "ఆగు బన్నీ. నీ phone లో ఆ problem ఉన్న screen మీదే, Home button లేదా navigation handle ని నొక్కి పట్టుకో.",
+   "bunny": {
+    "mood": "panic",
+    "arms": "head"
+   },
+   "teja": {
+    "mood": "happy",
+    "arms": "rest"
+   }
+  },
+  {
+   "speaker": "teja",
+   "telugu": "ఆగు బన్నీ. నీ phone లో ఆ problem ఉన్న screen మీదే, Home button లేదా navigation handle ని నొక్కి పట్టుకో.",
    "tenglish": "Aagu Bunny. Nee phone lo aa problem unna screen meede, Home button leda navigation handle ni nokki pattuko.",
    "style": "a calm, confident, friendly young professional tech expert speaking patiently to his friend, relaxed pace, warm smile in the voice",
-   "bunny": {"mood": "sad", "arms": "rest"}, "teja": {"mood": "proud", "arms": "explain"}},
-  {"speaker": "bunny", "telugu": "పట్టుకున్నా... ఇప్పుడు? ఏదో glow వస్తోంది రా!",
-   "tenglish": "Pattukunna... ippudu? Edo glow vasthondi raa!",
-   "style": "a curious, slightly confused and excited young Telugu student, hesitant at first then surprised",
-   "bunny": {"mood": "curious", "arms": "hold"}, "teja": {"mood": "happy", "arms": "rest"}},
-  {"speaker": "teja", "telugu": "ఇప్పుడు ఆ problem చుట్టూ వేలితో ఒక circle గీయి. అంతే!",
+   "bunny": {
+    "mood": "sad",
+    "arms": "rest"
+   },
+   "teja": {
+    "mood": "proud",
+    "arms": "explain"
+   }
+  },
+  {
+   "speaker": "teja",
+   "telugu": "ఇప్పుడు ఆ problem చుట్టూ వేలితో ఒక circle గీయి. అంతే!",
    "tenglish": "Ippudu aa problem chuttu veelitho oka circle geeyi. Anthe!",
    "style": "a calm, encouraging, patient young tech expert, simple and clear, smiling",
-   "bunny": {"mood": "curious", "arms": "hold"}, "teja": {"mood": "proud", "arms": "explain"}},
-  {"speaker": "bunny", "telugu": "ఏంటి?! Step by step solution వచ్చేసింది! ఇది మ్యాజిక్ లా ఉంది రా!",
+   "bunny": {
+    "mood": "curious",
+    "arms": "hold"
+   },
+   "teja": {
+    "mood": "proud",
+    "arms": "explain"
+   }
+  },
+  {
+   "speaker": "bunny",
+   "telugu": "ఏంటి?! Step by step solution వచ్చేసింది! ఇది మ్యాజిక్ లా ఉంది రా!",
    "tenglish": "Enti?! Step by step solution vachesindi! Idi magic laa undi raa!",
    "style": "a shocked, thrilled, loud and excited young Telugu student, big surprise, laughing with joy",
-   "bunny": {"mood": "shock", "arms": "wow"}, "teja": {"mood": "happy", "arms": "rest"}},
-  {"speaker": "teja", "telugu": "మ్యాజిక్ కాదు బన్నీ, Circle to Search. Math లాంటి problems కి steps చూపిస్తుంది. కానీ అన్ని phones లో రాదు.",
+   "bunny": {
+    "mood": "shock",
+    "arms": "wow"
+   },
+   "teja": {
+    "mood": "happy",
+    "arms": "rest"
+   }
+  },
+  {
+   "speaker": "teja",
+   "telugu": "మ్యాజిక్ కాదు బన్నీ, Circle to Search. Math లాంటి problems కి steps చూపిస్తుంది. కానీ అన్ని phones లో రాదు.",
    "tenglish": "Magic kaadu Bunny, Circle to Search. Math laanti problems ki steps chupisthundi. Kaani anni phones lo raadu.",
    "style": "a knowledgeable, calm, friendly young tech expert explaining clearly with a slight amused chuckle at the start",
-   "bunny": {"mood": "happy", "arms": "cheer"}, "teja": {"mood": "proud", "arms": "explain"}},
-  {"speaker": "bunny", "telugu": "మరి answer తప్పు వస్తే?",
+   "bunny": {
+    "mood": "happy",
+    "arms": "cheer"
+   },
+   "teja": {
+    "mood": "proud",
+    "arms": "explain"
+   }
+  },
+  {
+   "speaker": "bunny",
+   "telugu": "మరి answer తప్పు వస్తే?",
    "tenglish": "Mari answer thappu vasthe?",
    "style": "a genuinely worried, curious young Telugu student asking a sincere question, slightly hesitant",
-   "bunny": {"mood": "curious", "arms": "hold"}, "teja": {"mood": "happy", "arms": "rest"}},
-  {"speaker": "teja", "telugu": "అందుకే ముందు నువ్వే try చెయ్, తర్వాత steps తో check చేసుకో. ఇలాంటి tricks కోసం FLUNE DEALS ని follow అవ్వు!",
+   "bunny": {
+    "mood": "curious",
+    "arms": "hold"
+   },
+   "teja": {
+    "mood": "happy",
+    "arms": "rest"
+   }
+  },
+  {
+   "speaker": "teja",
+   "telugu": "అందుకే ముందు నువ్వే try చెయ్, తర్వాత steps తో check చేసుకో. ఇలాంటి tricks కోసం FLUNE DEALS ని follow అవ్వు!",
    "tenglish": "Anduke mundu nuvve try chey, tarvaata steps tho check chesuko. Ilaanti tricks kosam FLUNE DEALS ni follow avvu!",
    "style": "a warm, confident, friendly young tech expert giving a final tip with a smile, upbeat ending",
-   "bunny": {"mood": "happy", "arms": "cheer"}, "teja": {"mood": "wink", "arms": "present"}}
+   "bunny": {
+    "mood": "happy",
+    "arms": "cheer"
+   },
+   "teja": {
+    "mood": "wink",
+    "arms": "present"
+   }
+  }
  ]
 }

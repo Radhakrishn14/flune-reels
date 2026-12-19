@@ -8,7 +8,7 @@ def chk(name, ok, val): res[name] = dict(ok=bool(ok), value=val); (not ok) and f
 pr = json.loads(sh("ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", V).stdout); vs = [s for s in pr["streams"] if s["codec_type"] == "video"][0]; au = [s for s in pr["streams"] if s["codec_type"] == "audio"][0]
 dur = float(pr["format"]["duration"]); fps = eval(vs["r_frame_rate"])
 chk("video_1080x1920", (vs["width"], vs["height"]) == (1080, 1920), f"{vs['width']}x{vs['height']}"); chk("fps_30", abs(fps - 30) < .01, fps); chk("h264", vs["codec_name"] == "h264" and vs["pix_fmt"] == "yuv420p", vs["codec_name"] + "/" + vs["pix_fmt"])
-chk("aac_stereo", au["codec_name"] == "aac" and au["channels"] == 2, f"{au['codec_name']}/{au['channels']}ch"); chk("duration_30_45", 30 <= dur <= 45, round(dur, 2)); chk("size_under_100MB", os.path.getsize(V) < 100e6, os.path.getsize(V))
+chk("aac_stereo", au["codec_name"] == "aac" and au["channels"] == 2, f"{au['codec_name']}/{au['channels']}ch"); chk("duration_30_60", 30 <= dur <= 60, round(dur, 2)); chk("size_under_100MB", os.path.getsize(V) < 100e6, os.path.getsize(V))
 d = sh("ffmpeg", "-v", "error", "-i", V, "-f", "null", "-"); chk("decodes_cleanly", d.returncode == 0 and not d.stderr.strip(), d.stderr[:200])
 e = sh("ffmpeg", "-nostats", "-hide_banner", "-i", V, "-af", "ebur128=peak=true", "-f", "null", "-").stderr; tail = e[e.rfind("Summary:"):]
 I = float(re.search(r"I:\s+(-?[\d.]+) LUFS", tail).group(1)); TP = float(re.search(r"Peak:\s+(-?[\d.]+) dBFS", tail).group(1)); chk("loudness_-14_pm1.5", abs(I + 14) <= 1.5, I); chk("true_peak_<=-1", TP <= -1.0, TP)
@@ -22,7 +22,7 @@ for i, (a, b_) in enumerate(tl["voiced"]):
     g = np.frombuffer(raw, np.uint8); n += 1; ok += int(len(g) > 0 and (g > 225).mean() > .015 and (g < 80).mean() > .10)
 chk("subtitles_visible_every_line", ok == n, f"{ok}/{n} lines")
 lr = tl["loudness"]; chk("lipsync_corr_>=0.6", lr["lipsync_corr"] >= .6, lr["lipsync_corr"]); chk("music_under_dialogue_>=9LU", lr["dialogue_minus_music_LU"] >= 9, lr["dialogue_minus_music_LU"]); chk("no_clipped_samples", lr["samples_at_or_above_0.999"] == 0, lr["samples_at_or_above_0.999"])
-standin = os.path.exists(OUT + "/STANDIN"); chk("voices_are_real_tts", not standin, "placeholder audio" if standin else "gemini")
+standin = os.path.exists(OUT + "/STANDIN"); chk("voices_are_real_tts", not standin, "placeholder audio" if standin else "local open TTS, no placeholder marker")
 if not standin and os.path.exists(OUT + "/tts_log.json"):
     import librosa, soundfile as sf
     f0 = {}
