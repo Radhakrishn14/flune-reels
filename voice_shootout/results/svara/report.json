@@ -1,0 +1,89 @@
+{
+ "engine": "svara",
+ "status": "TESTED",
+ "variants": {
+  "mixed": {
+   "lines": [
+    {
+     "line": 1,
+     "who": "bunny",
+     "gen_seconds": 99,
+     "sec": 8.96,
+     "sr": 24000,
+     "peak": 0.814,
+     "median_f0_hz": 140
+    },
+    {
+     "line": 2,
+     "who": "teja",
+     "gen_seconds": 103,
+     "sec": 9.81,
+     "sr": 24000,
+     "peak": 0.864,
+     "median_f0_hz": 197
+    },
+    {
+     "line": 3,
+     "who": "bunny",
+     "gen_seconds": 60,
+     "sec": 5.72,
+     "sr": 24000,
+     "peak": 0.862,
+     "median_f0_hz": 244
+    },
+    {
+     "line": 4,
+     "who": "teja",
+     "gen_seconds": 87,
+     "sec": 8.28,
+     "sr": 24000,
+     "peak": 0.77,
+     "median_f0_hz": 209
+    }
+   ],
+   "ok": true
+  },
+  "teluguscript": {
+   "lines": [
+    {
+     "line": 1,
+     "who": "bunny",
+     "gen_seconds": 98,
+     "sec": 9.22,
+     "sr": 24000,
+     "peak": 0.457,
+     "median_f0_hz": 141
+    },
+    {
+     "line": 2,
+     "who": "teja",
+     "gen_seconds": 92,
+     "sec": 8.7,
+     "sr": 24000,
+     "peak": 0.755,
+     "median_f0_hz": 159
+    },
+    {
+     "line": 3,
+     "who": "bunny",
+     "gen_seconds": 63,
+     "sec": 6.06,
+     "sr": 24000,
+     "peak": 0.368,
+     "median_f0_hz": 150
+    },
+    {
+     "line": 4,
+     "who": "teja",
+     "gen_seconds": 92,
+     "sec": 8.7,
+     "sr": 24000,
+     "peak": 0.728,
+     "median_f0_hz": 208
+    }
+   ],
+   "ok": true
+  }
+ },
+ "notes": []
+}
