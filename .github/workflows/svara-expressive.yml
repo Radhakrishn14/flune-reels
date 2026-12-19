@@ -1,0 +1,27 @@
+name: Svara Expressive
+# Manual only. Re-generates the svara male voice with emotion tags (<fear>, <happy>). No keys, no secrets. Publishes nothing.
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  svara_expressive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg libsndfile1
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
+      - run: pip install "optimum[openvino]" transformers snac soundfile librosa
+      - run: SVARA_TAGS=1 python voice_shootout/run_local.py svara out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: local-svara-expressive, path: out, if-no-files-found: warn}
+      - name: Save audio files into the repo (voice_shootout/results/svara_expressive)
+        if: always()
+        run: |
+          mkdir -p voice_shootout/results/svara_expressive && cp -r out/. voice_shootout/results/svara_expressive/ || true
+          git config user.name "flune-bot"; git config user.email "bot@users.noreply.github.com"
+          git add voice_shootout/results; git diff --cached --quiet || git commit -m "Voice shootout results: svara expressive"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done

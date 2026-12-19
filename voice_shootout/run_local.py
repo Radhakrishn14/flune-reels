@@ -53,7 +53,8 @@ elif eng == "svara":
         a = torch.tensor(ids).view(-1, 7); c0 = a[:, 0:1].reshape(1, -1); c1 = a[:, [1, 4]].reshape(1, -1); c2 = a[:, [2, 3, 5, 6]].reshape(1, -1)
         with torch.no_grad(): return snac.decode([c0, c1, c2]).squeeze().numpy()
     def synth(text, who, path):
-        prompt = f"te_{'male'}: {text}"   # both characters use the model's one Telugu male speaker
+        tag = next((l["svara_tag"] for l in D["lines"] if text in (l["text"], l["text_teluguscript"])), "") if os.environ.get("SVARA_TAGS") else ""
+        prompt = f"te_male: {text}" + (f" {tag}" if tag else "")   # both characters use the model's one Telugu male speaker
         ids = tok(prompt, return_tensors="pt").input_ids; ids = torch.cat([torch.tensor([[128259]]), ids, torch.tensor([[128009, 128260]])], 1)
         out = model.generate(input_ids=ids, attention_mask=torch.ones_like(ids), max_new_tokens=2400, do_sample=True, temperature=.6, top_p=.95, repetition_penalty=1.1, eos_token_id=128258)
         sf.write(path, decode(out[0][ids.shape[1]:].tolist()), 24000)

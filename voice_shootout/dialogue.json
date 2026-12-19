@@ -5,25 +5,29 @@
    "who": "bunny",
    "text": "అరేయ్ తేజా! ఈ math problem నాకు అస్సలు అర్థం కావట్లేదు రా... రాత్రంతా చూసినా ఏం లాభం లేదు!",
    "style": "a stressed, whiny, panicky young Telugu college student, a little exasperated",
-   "text_teluguscript": "అరేయ్ తేజా! ఈ మ్యాథ్ ప్రాబ్లమ్ నాకు అస్సలు అర్థం కావట్లేదు రా... రాత్రంతా చూసినా ఏం లాభం లేదు!"
+   "text_teluguscript": "అరేయ్ తేజా! ఈ మ్యాథ్ ప్రాబ్లమ్ నాకు అస్సలు అర్థం కావట్లేదు రా... రాత్రంతా చూసినా ఏం లాభం లేదు!",
+   "svara_tag": "<fear>"
   },
   {
    "who": "teja",
    "text": "ఆగు బన్నీ. నీ phone లో ఆ problem ఉన్న screen మీదే, Home button లేదా navigation handle ని నొక్కి పట్టుకో.",
    "style": "a calm, confident, friendly young professional tech expert explaining patiently to a friend, relaxed pace",
-   "text_teluguscript": "ఆగు బన్నీ. నీ ఫోన్ లో ఆ ప్రాబ్లమ్ ఉన్న స్క్రీన్ మీదే, హోమ్ బటన్ లేదా నావిగేషన్ హ్యాండిల్ ని నొక్కి పట్టుకో."
+   "text_teluguscript": "ఆగు బన్నీ. నీ ఫోన్ లో ఆ ప్రాబ్లమ్ ఉన్న స్క్రీన్ మీదే, హోమ్ బటన్ లేదా నావిగేషన్ హ్యాండిల్ ని నొక్కి పట్టుకో.",
+   "svara_tag": ""
   },
   {
    "who": "bunny",
    "text": "ఏంటి?! Step by step solution వచ్చేసింది! ఇది మ్యాజిక్ లా ఉంది రా!",
    "style": "a shocked, thrilled, excited young Telugu student, big surprise, laughing with joy",
-   "text_teluguscript": "ఏంటి?! స్టెప్ బై స్టెప్ సొల్యూషన్ వచ్చేసింది! ఇది మ్యాజిక్ లా ఉంది రా!"
+   "text_teluguscript": "ఏంటి?! స్టెప్ బై స్టెప్ సొల్యూషన్ వచ్చేసింది! ఇది మ్యాజిక్ లా ఉంది రా!",
+   "svara_tag": "<happy>"
   },
   {
    "who": "teja",
    "text": "మ్యాజిక్ కాదు బన్నీ, Circle to Search. Math లాంటి problems కి steps చూపిస్తుంది. కానీ అన్ని phones లో రాదు.",
    "style": "a knowledgeable, calm, friendly young tech expert explaining clearly with a slight amused chuckle",
-   "text_teluguscript": "మ్యాజిక్ కాదు బన్నీ, సర్కిల్ టు సెర్చ్. మ్యాథ్స్ లాంటి ప్రాబ్లమ్స్ కి స్టెప్స్ చూపిస్తుంది. కానీ అన్ని ఫోన్స్ లో రాదు."
+   "text_teluguscript": "మ్యాజిక్ కాదు బన్నీ, సర్కిల్ టు సెర్చ్. మ్యాథ్స్ లాంటి ప్రాబ్లమ్స్ కి స్టెప్స్ చూపిస్తుంది. కానీ అన్ని ఫోన్స్ లో రాదు.",
+   "svara_tag": "<happy>"
   }
  ],
  "pairs": {
