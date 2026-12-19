@@ -88,4 +88,26 @@ elif eng == "svara_teja":
             for f in files: y, sr = sf.read(f, dtype="float32"); parts += [y, np.zeros(int(.4 * sr), np.float32)]
             n = f"{OUT}/teja_candidates/{name}_teja.wav"; sf.write(n, np.concatenate(parts), sr); subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", n, "-codec:a", "libmp3lame", "-q:a", "2", n[:-4] + ".mp3"], check=True)
     rep["status"] = "TESTED"
+
+elif eng == "svara_ep2":
+    # Extra Episode 02 lines in the approved settings: Teja = te_male seed 1 temp .5, no tag (candidate A); Bunny = te_male temp .6 with emotion tag (as in expressive file 4). Unprocessed.
+    import torch
+    from optimum.intel import OVModelForCausalLM
+    from transformers import AutoTokenizer
+    from snac import SNAC
+    mid = "kenpath/svara-tts-v1-openvino-int4"; model = OVModelForCausalLM.from_pretrained(mid, device="CPU"); tok = AutoTokenizer.from_pretrained(mid); snac = SNAC.from_pretrained("hubertsiuzdak/snac_24khz").eval()
+    def decode(ids):
+        ids = [t for t in ids if t >= 128266]; n = len(ids) // 7 * 7; ids = [t - 128266 - (k % 7) * 4096 for k, t in enumerate(ids[:n])]
+        a = torch.tensor(ids).view(-1, 7); c0 = a[:, 0:1].reshape(1, -1); c1 = a[:, [1, 4]].reshape(1, -1); c2 = a[:, [2, 3, 5, 6]].reshape(1, -1)
+        with torch.no_grad(): return snac.decode([c0, c1, c2]).squeeze().numpy()
+    EXTRA = [("04_teja", "teja", "ఇప్పుడు ఆ ప్రాబ్లమ్ చుట్టూ వేలితో ఒక సర్కిల్ గీయి. అంతే!", "", .5, 1),
+             ("07_bunny", "bunny", "మరి ఆన్సర్ తప్పు వస్తే?", "<fear>", .6, None),
+             ("08_teja", "teja", "అందుకే ముందు నువ్వే ట్రై చెయ్, తర్వాత స్టెప్స్ తో చెక్ చేసుకో. ఇలాంటి ట్రిక్స్ కోసం ఫ్లూన్ డీల్స్ ని ఫాలో అవ్వు!", "", .5, 1)]
+    rep["variants"]["extra"] = dict(ok=True, lines=[]); os.makedirs(OUT + "/extra", exist_ok=True)
+    for name, who, text, tag, temp, seed in EXTRA:
+        if seed is not None: torch.manual_seed(seed)
+        ids = tok(f"te_male: {text}" + (f" {tag}" if tag else ""), return_tensors="pt").input_ids; ids = torch.cat([torch.tensor([[128259]]), ids, torch.tensor([[128009, 128260]])], 1)
+        out = model.generate(input_ids=ids, attention_mask=torch.ones_like(ids), max_new_tokens=2400, do_sample=True, temperature=temp, top_p=.95, repetition_penalty=1.1, eos_token_id=128258)
+        p = f"{OUT}/extra/{name}.wav"; sf.write(p, decode(out[0][ids.shape[1]:].tolist()), 24000); rep["variants"]["extra"]["lines"].append(dict(name=name, text=text, **info(p))); save()
+    rep["status"] = "TESTED"
 save(); print(json.dumps({k: v for k, v in rep.items() if k != "variants"}, indent=1)); print({k: (v["ok"], v.get("error")) for k, v in rep["variants"].items()})
