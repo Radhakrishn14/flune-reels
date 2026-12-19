@@ -1,0 +1,46 @@
+{
+ "lines": [
+  {
+   "line": 0,
+   "who": "bunny",
+   "secs": 3.33,
+   "lufs_before_gain": -20.4,
+   "gain_db": 2.4
+  },
+  {
+   "line": 1,
+   "who": "teja",
+   "secs": 4.07,
+   "lufs_before_gain": -21.8,
+   "gain_db": 3.8
+  },
+  {
+   "line": 2,
+   "who": "bunny",
+   "secs": 1.4,
+   "lufs_before_gain": -20.1,
+   "gain_db": 2.1
+  },
+  {
+   "line": 3,
+   "who": "teja",
+   "secs": 2.37,
+   "lufs_before_gain": -21.6,
+   "gain_db": 3.6
+  }
+ ],
+ "lipsync_lag_frames": 0,
+ "lipsync_corr": 0.905,
+ "master": {
+  "I": -14.0,
+  "LRA": 1.0,
+  "TP": -1.5
+ },
+ "samples_at_or_above_0.999": 0,
+ "stem_lufs": {
+  "dialogue": -15.4,
+  "music_ducked": -30.1
+ },
+ "dialogue_minus_music_LU": 14.7,
+ "total_seconds": 13.62
+}

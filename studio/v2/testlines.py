@@ -1,0 +1,7 @@
+# Quality-test dialogue. Telugu script (English tech words spelled in Telugu for better TTS pronunciation) plus Tenglish subtitles.
+TEST=[
+("bunny","అరేయ్ తేజా! రేపే ఎగ్జామ్ రా... టెన్షన్ గా ఉంది!","Arey Teja! Repe exam raa... tension ga undi!"),
+("teja","ఆగు! ఒక ఫ్రీ ఏఐ టూల్ ఉంది. నీ నోట్స్ ని పాడ్కాస్ట్ చేస్తుంది!","Aagu! Oka free AI tool undi. Nee notes ni podcast chesthundi!"),
+("bunny","వావ్! తెలుగులో కూడానా?","Wow! Telugu lo koodaa?"),
+("teja","అవును రా! జెమిని నోట్బుక్ ట్రై చెయ్!","Avunu raa! Gemini Notebook try chey!"),
+]
