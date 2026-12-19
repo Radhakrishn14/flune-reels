@@ -17,3 +17,10 @@ Pipeline (all free: open-source Telugu model, ffmpeg, numpy, scipy, pycairo):
 - Lip-sync is audio-driven (volume and spectrum), not phoneme-accurate. Its only automated check compares mouth movement with the audio envelope.
 - Emotion is simulated with small pitch and tempo changes; the model has no emotion control.
 - Not yet generalised to full episodes or connected to the daily workflow.
+
+## Voice upgrade kit (added after owner feedback: local voices sound robotic)
+The local open-source voice (AI4Bharat FastPitch) cannot sound human no matter how it is processed, so natural voices must come from a neural service.
+- `voice_audition/GEMINI_STEPS.md`, `gemini_style.txt`, `gemini_script.txt`: audition Gemini Flash TTS (two-speaker, Telugu) in Google AI Studio and compare voice pairs on one shared conversation (`conversation.json`).
+- `ingest_voice.py` + `audio_v2.py`: bring those audio files into the pipeline with NO pitch or speed changes and a light chain (no denoise, no EQ colouration). Mechanics tested with stand-in audio only; real Gemini audio has not been tested here.
+- `voice_audition/indic_parler_colab.py`: UNTESTED open-source fallback (Apache-2.0, Colab).
+The original local-voice path still works and is unchanged (regression-checked).

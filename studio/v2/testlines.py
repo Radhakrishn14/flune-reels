@@ -5,3 +5,7 @@ TEST=[
 ("bunny","వావ్! తెలుగులో కూడానా?","Wow! Telugu lo koodaa?"),
 ("teja","అవును రా! జెమిని నోట్బుక్ ట్రై చెయ్!","Avunu raa! Gemini Notebook try chey!"),
 ]
+
+import os as _os, json as _json
+if _os.environ.get("FLUNE_CONVERSATION"):   # use a different conversation (e.g. voice_audition/conversation.json)
+    TEST = [(l["who"], l["telugu"], l["tenglish"]) for l in _json.load(open(_os.environ["FLUNE_CONVERSATION"], encoding="utf-8"))]

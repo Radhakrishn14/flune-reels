@@ -23,14 +23,19 @@ def fade(x, n=240): x = x.copy(); x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.li
 # ---------- dialogue ----------
 man = json.load(open(OUT + "/manifest.json")); T = os.path.join(OUT, "tmp"); os.makedirs(T, exist_ok=True)
 lines = {}
+SUPPLIED = any(m.get("supplied") for m in man)   # natural neural voices: never alter pitch or speed, no denoise
 for m in man:
     v = VOICE[m["who"]]; pm, tm, pause = PROS[m["end"]]
     o = f"{T}/c{m['line']}_{m['chunk']}.wav"
+    if m.get("supplied"):
+        ff("-i", m["file"], "-af", "aresample=48000,silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.04,areverse,silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.08,areverse", "-ac", "1", o)
+        lines.setdefault(m["line"], []).append((fade(rd(o)), 0.0, m["who"])); continue
     ff("-i", m["file"], "-af", f"aresample=48000,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.01,areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.03,areverse,rubberband=pitch={v['pitch']*pm:.4f}:tempo={v['tempo']*tm:.4f}:formant=preserved:pitchq=quality", "-ac", "1", o)
     lines.setdefault(m["line"], []).append((fade(rd(o)), pause, m["who"]))
 CHAIN = ("highpass=f=75,afftdn=nr=9:nf=-48:tn=0,equalizer=f=220:t=q:w=1:g=-1.5,equalizer=f=3200:t=q:w=1.2:g=2.5,"
          "deesser=i=0.35:m=0.5:f=0.5,acompressor=threshold=0.056:ratio=3:attack=6:release=120:makeup=2.5,alimiter=limit=0.89:attack=2:release=40")
-L = []; report = {"lines": []}
+if SUPPLIED: CHAIN = "highpass=f=70,acompressor=threshold=0.09:ratio=2:attack=10:release=160:makeup=1.4,alimiter=limit=0.89:attack=2:release=40"
+L = []; report = {"lines": [], "voice_mode": "supplied natural voices (no pitch/speed change)" if SUPPLIED else "local open-source voice + DSP"}
 for i in sorted(lines):
     parts = lines[i]; who = parts[0][2]; segs = []
     for k, (x, pause, _) in enumerate(parts):
