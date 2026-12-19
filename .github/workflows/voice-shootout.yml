@@ -40,8 +40,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - run: pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-      - run: pip install transformers sentencepiece soundfile librosa "git+https://github.com/huggingface/parler-tts.git"
+      - run: pip install "torch==2.4.1" "torchaudio==2.4.1" "numpy<2" --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
+      - run: pip install "transformers==4.46.1" sentencepiece soundfile librosa "git+https://github.com/huggingface/parler-tts.git"
       - run: python voice_shootout/run.py parler out
       - uses: actions/upload-artifact@v4
         if: always()
