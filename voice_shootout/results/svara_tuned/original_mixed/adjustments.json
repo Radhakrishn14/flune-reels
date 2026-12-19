@@ -1,0 +1,17 @@
+{
+ "adjustments": {
+  "bunny": {
+   "tempo": 1.15,
+   "pitch": 1.06
+  },
+  "teja": {
+   "tempo": 1.1,
+   "pitch": 0.95
+  }
+ },
+ "method": "ffmpeg rubberband, formant=preserved, pitchq=quality; no EQ/compression/effects",
+ "semitones": {
+  "bunny": 1.01,
+  "teja": -0.89
+ }
+}
