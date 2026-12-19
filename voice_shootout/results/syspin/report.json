@@ -1,0 +1,91 @@
+{
+ "engine": "syspin",
+ "status": "TESTED",
+ "variants": {
+  "mixed": {
+   "lines": [
+    {
+     "line": 1,
+     "who": "bunny",
+     "gen_seconds": 9,
+     "sec": 6.06,
+     "sr": 22050,
+     "peak": 1.0,
+     "median_f0_hz": 361
+    },
+    {
+     "line": 2,
+     "who": "teja",
+     "gen_seconds": 10,
+     "sec": 7.09,
+     "sr": 22050,
+     "peak": 1.0,
+     "median_f0_hz": 361
+    },
+    {
+     "line": 3,
+     "who": "bunny",
+     "gen_seconds": 6,
+     "sec": 5.41,
+     "sr": 22050,
+     "peak": 1.0,
+     "median_f0_hz": 361
+    },
+    {
+     "line": 4,
+     "who": "teja",
+     "gen_seconds": 14,
+     "sec": 9.11,
+     "sr": 22050,
+     "peak": 1.0,
+     "median_f0_hz": 361
+    }
+   ],
+   "ok": true
+  },
+  "teluguscript": {
+   "lines": [
+    {
+     "line": 1,
+     "who": "bunny",
+     "gen_seconds": 8,
+     "sec": 6.19,
+     "sr": 22050,
+     "peak": 1.0,
+     "median_f0_hz": 361
+    },
+    {
+     "line": 2,
+     "who": "teja",
+     "gen_seconds": 24,
+     "sec": 12.53,
+     "sr": 22050,
+     "peak": 0.009,
+     "median_f0_hz": 361
+    },
+    {
+     "line": 3,
+     "who": "bunny",
+     "gen_seconds": 11,
+     "sec": 8.23,
+     "sr": 22050,
+     "peak": 0.008,
+     "median_f0_hz": 360
+    },
+    {
+     "line": 4,
+     "who": "teja",
+     "gen_seconds": 11,
+     "sec": 7.63,
+     "sr": 22050,
+     "peak": 1.0,
+     "median_f0_hz": 361
+    }
+   ],
+   "ok": true
+  }
+ },
+ "notes": [
+  "files: README.md, exp/tts_stats_raw_char/train/feats_stats.npz, exp/tts_train_transformer_raw_char/config.yaml, exp/tts_train_transformer_raw_char/valid.loss.ave_5best.pth, meta.yaml"
+ ]
+}
