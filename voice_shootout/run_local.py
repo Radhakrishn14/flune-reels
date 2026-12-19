@@ -59,4 +59,33 @@ elif eng == "svara":
         out = model.generate(input_ids=ids, attention_mask=torch.ones_like(ids), max_new_tokens=2400, do_sample=True, temperature=.6, top_p=.95, repetition_penalty=1.1, eos_token_id=128258)
         sf.write(path, decode(out[0][ids.shape[1]:].tolist()), 24000)
     run_variants(synth)
+
+elif eng == "svara_teja":
+    # Teja-only candidates: unprocessed takes (no pitch/speed change). Different seeds of the Telugu male, plus other male speakers of the same model reading the Telugu text (experimental).
+    import torch
+    from optimum.intel import OVModelForCausalLM
+    from transformers import AutoTokenizer
+    from snac import SNAC
+    mid = "kenpath/svara-tts-v1-openvino-int4"; model = OVModelForCausalLM.from_pretrained(mid, device="CPU"); tok = AutoTokenizer.from_pretrained(mid); snac = SNAC.from_pretrained("hubertsiuzdak/snac_24khz").eval()
+    def decode(ids):
+        ids = [t for t in ids if t >= 128266]; n = len(ids) // 7 * 7; ids = [t - 128266 - (k % 7) * 4096 for k, t in enumerate(ids[:n])]
+        a = torch.tensor(ids).view(-1, 7); c0 = a[:, 0:1].reshape(1, -1); c1 = a[:, [1, 4]].reshape(1, -1); c2 = a[:, [2, 3, 5, 6]].reshape(1, -1)
+        with torch.no_grad(): return snac.decode([c0, c1, c2]).squeeze().numpy()
+    CANDS = [("A_te_seed1", "te_male", 1, .5), ("B_te_seed2", "te_male", 2, .5), ("C_te_seed3", "te_male", 3, .6), ("D_ta_male", "ta_male", 1, .5), ("E_kn_male", "kn_male", 1, .5), ("F_hi_male", "hi_male", 1, .5)]
+    lines = [(i, l) for i, l in enumerate(D["lines"], 1) if l["who"] == "teja"]; rep["variants"]["teja_candidates"] = dict(ok=True, lines=[], candidates={c[0]: dict(speaker=c[1], seed=c[2], temperature=c[3]) for c in CANDS})
+    for name, spk, seed, temp in CANDS:
+        files = []
+        for i, l in lines:
+            torch.manual_seed(seed); ids = tok(f"{spk}: {l['text_teluguscript']}", return_tensors="pt").input_ids; ids = torch.cat([torch.tensor([[128259]]), ids, torch.tensor([[128009, 128260]])], 1); t0 = time.time()
+            try:
+                out = model.generate(input_ids=ids, attention_mask=torch.ones_like(ids), max_new_tokens=2400, do_sample=True, temperature=temp, top_p=.95, repetition_penalty=1.1, eos_token_id=128258)
+                p = f"{OUT}/teja_candidates/{name}_{i:02d}.wav"; os.makedirs(os.path.dirname(p), exist_ok=True); sf.write(p, decode(out[0][ids.shape[1]:].tolist()), 24000); files.append(p)
+                rep["variants"]["teja_candidates"]["lines"].append(dict(cand=name, line=i, gen_seconds=round(time.time() - t0), **info(p)))
+            except Exception as e: rep["variants"]["teja_candidates"].setdefault("errors", []).append(f"{name} line {i}: {str(e)[:150]}")
+            save()
+        if len(files) == 2:
+            parts = []
+            for f in files: y, sr = sf.read(f, dtype="float32"); parts += [y, np.zeros(int(.4 * sr), np.float32)]
+            n = f"{OUT}/teja_candidates/{name}_teja.wav"; sf.write(n, np.concatenate(parts), sr); subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", n, "-codec:a", "libmp3lame", "-q:a", "2", n[:-4] + ".mp3"], check=True)
+    rep["status"] = "TESTED"
 save(); print(json.dumps({k: v for k, v in rep.items() if k != "variants"}, indent=1)); print({k: (v["ok"], v.get("error")) for k, v in rep["variants"].items()})
