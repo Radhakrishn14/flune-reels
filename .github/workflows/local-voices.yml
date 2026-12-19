@@ -2,7 +2,7 @@ name: Local Voices
 # Manual only. Open Telugu voice models that run on the Actions runner itself. No API keys, no tokens, no secrets. Publishes nothing.
 on: workflow_dispatch
 permissions:
-  contents: read
+  contents: write
 jobs:
   syspin:
     runs-on: ubuntu-latest
@@ -18,6 +18,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: local-syspin, path: out, if-no-files-found: warn}
+      - name: Save audio files into the repo (voice_shootout/results/syspin)
+        if: always()
+        run: |
+          mkdir -p voice_shootout/results/syspin && cp -r out/. voice_shootout/results/syspin/ || true
+          git config user.name "flune-bot"; git config user.email "bot@users.noreply.github.com"
+          git add voice_shootout/results; git diff --cached --quiet || git commit -m "Voice shootout results: syspin"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
   svara:
     runs-on: ubuntu-latest
     timeout-minutes: 120
@@ -32,3 +39,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: local-svara, path: out, if-no-files-found: warn}
+      - name: Save audio files into the repo (voice_shootout/results/svara)
+        if: always()
+        run: |
+          mkdir -p voice_shootout/results/svara && cp -r out/. voice_shootout/results/svara/ || true
+          git config user.name "flune-bot"; git config user.email "bot@users.noreply.github.com"
+          git add voice_shootout/results; git diff --cached --quiet || git commit -m "Voice shootout results: svara"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
