@@ -1,0 +1,92 @@
+[
+ {
+  "name": "secret IG_USER_ID present",
+  "ok": true,
+  "required": true,
+  "detail": "set, 17 characters"
+ },
+ {
+  "name": "secret IG_ACCESS_TOKEN present",
+  "ok": true,
+  "required": true,
+  "detail": "set, 258 characters"
+ },
+ {
+  "name": "IG_USER_ID looks like a numeric id",
+  "ok": true,
+  "required": true,
+  "detail": "numeric"
+ },
+ {
+  "name": "Graph API version accepted",
+  "ok": true,
+  "required": true,
+  "detail": "v25.0"
+ },
+ {
+  "name": "token can read the Instagram account",
+  "ok": true,
+  "required": true,
+  "detail": "id matches: True"
+ },
+ {
+  "name": "account username is flune_deals",
+  "ok": true,
+  "required": true,
+  "detail": "username=flune_deals"
+ },
+ {
+  "name": "content publishing API available (instagram_content_publish)",
+  "ok": true,
+  "required": true,
+  "detail": "quota used 1 of 100 per 24h"
+ },
+ {
+  "name": "can list recent media",
+  "ok": true,
+  "required": true,
+  "detail": "5 items"
+ },
+ {
+  "name": "Episode 01 is visible to the duplicate guard",
+  "ok": true,
+  "required": false,
+  "detail": "found in recent media"
+ },
+ {
+  "name": "granted permissions listed",
+  "ok": true,
+  "required": false,
+  "detail": "ads_management, ads_read, instagram_basic, instagram_content_publish, instagram_manage_comments, instagram_manage_messages, public_profile"
+ },
+ {
+  "name": "permission instagram_basic",
+  "ok": true,
+  "required": false,
+  "detail": "granted"
+ },
+ {
+  "name": "permission instagram_content_publish",
+  "ok": true,
+  "required": false,
+  "detail": "granted"
+ },
+ {
+  "name": "history knows Episode 01 as published",
+  "ok": true,
+  "required": true,
+  "detail": "ep001, ep002"
+ },
+ {
+  "name": "story queue",
+  "ok": true,
+  "required": false,
+  "detail": "4 stories: ep003 approved=False problems=none duplicate=no | ep004 approved=False problems=none duplicate=no | ep005 approved=False problems=none duplicate=no | ep006 approved=False problems=none duplicate=no"
+ },
+ {
+  "name": "scheduled runs gated by DAILY_ENABLED",
+  "ok": true,
+  "required": true,
+  "detail": "both workflows check the variable"
+ }
+]
