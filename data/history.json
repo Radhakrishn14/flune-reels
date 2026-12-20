@@ -1,25 +1,37 @@
 {
- "episodes": [
-  {
-   "id": "ep001",
-   "topic": "Gemini Notebook turns notes into a podcast",
-   "title": "Exam syllabus, Bunny and the notes podcast",
-   "status": "published",
-   "published_at": "2026-12-18T10:44:00+00:00",
-   "permalink": "https://www.instagram.com/reel/DhFkCvFtYG6/",
-   "media_id": "17980975533159723",
-   "video_sha256": "8db0dfdfe3634b4a5c2aff0401d697e5e2491122539b2fdeced6f81304c09816"
-  },
-  {
-   "id": "ep002",
-   "topic": "Circle to Search for homework help",
-   "title": "Bunny's math problem and the circle trick",
-   "status": "published",
-   "published_at": "2026-12-19T16:32:27+00:00",
-   "permalink": "https://www.instagram.com/reel/DhIw3xcqFAO/",
-   "media_id": "18152953309605423",
-   "container_id": "18107056826447932",
-   "video_sha256": "5d94e35ac3ffb072feb06ceac3c7dddc697b9f3ef3902ff0a6362f75db706aaf"
-  }
- ]
+  "episodes": [
+    {
+      "id": "ep001",
+      "topic": "Gemini Notebook turns notes into a podcast",
+      "title": "Exam syllabus, Bunny and the notes podcast",
+      "status": "published",
+      "published_at": "2026-12-18T10:44:00+00:00",
+      "permalink": "https://www.instagram.com/reel/DhFkCvFtYG6/",
+      "media_id": "17980975533159723",
+      "video_sha256": "8db0dfdfe3634b4a5c2aff0401d697e5e2491122539b2fdeced6f81304c09816"
+    },
+    {
+      "id": "ep002",
+      "topic": "Circle to Search for homework help",
+      "title": "Bunny's math problem and the circle trick",
+      "status": "published",
+      "published_at": "2026-12-19T16:32:27+00:00",
+      "permalink": "https://www.instagram.com/reel/DhIw3xcqFAO/",
+      "media_id": "18152953309605423",
+      "container_id": "18107056826447932",
+      "video_sha256": "5d94e35ac3ffb072feb06ceac3c7dddc697b9f3ef3902ff0a6362f75db706aaf"
+    },
+    {
+      "id": "ep003",
+      "topic": "Download offline maps in Google Maps for areas without network",
+      "title": "Bunny's bus trip and the offline map",
+      "script_hash": "cddaa4ce4a0215c21688fe57ba345d7c395675aaf812bf80fc79a5b3c3420724",
+      "status": "ready",
+      "publish_date": "2026-12-20",
+      "video_url": "https://raw.githubusercontent.com/Radhakrishn14/flune-reels/989626981e076854fc569ae9b0bc6ad811e3508d/2026-12-20-ep003.mp4",
+      "video_sha256": "54deb77e92b25a211d7bcddb54fb19849f60af1e9e0ff5ba8670c5b875654994",
+      "caption": "Network lekapothe map ela? 🚌📍\nBunny bus lo stuck ayite Teja oka trick cheppadu: Google Maps lo offline map download chesuko.\nCar navigation pani chesthundi (route antha downloaded area lo unte), kaani walking, cycling, transit directions offline lo raavu. Maps expire avutayi, auto-update on chesuko ✅\nIlaanti useful tricks kosam FLUNE DEALS ni follow avvandi! 🔥\n\n#FluneDeals #TeluguTech #GoogleMaps #AndroidTips #Tenglish",
+      "prepared_at": "2026-12-20T10:38:52.035814+00:00"
+    }
+  ]
 }
