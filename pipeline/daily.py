@@ -38,7 +38,12 @@ def host_video(path, name):
     sh(["git", "config", "user.name", "flune-bot"], d); sh(["git", "config", "user.email", "bot@users.noreply.github.com"], d)
     shutil.copy(path, f"{d}/{name}"); files = sorted(glob.glob(d + "/*.mp4"))
     for old in files[:-14]: os.remove(old)
-    sh(["git", "add", "-A"], d); sh(["git", "commit", "-q", "-m", f"video {name}"], d); sh(["git", "push", "-q", "origin", "media"], d, secret=tok)
+    sh(["git", "add", "-A"], d); sh(["git", "commit", "-q", "-m", f"video {name}"], d)
+    for n in range(5):
+        try: sh(["git", "push", "-q", "origin", "media"], d, secret=tok); break
+        except RuntimeError:
+            if n == 4: raise
+            time.sleep(4); sh(["git", "pull", "--rebase", "-q", "origin", "media"], d, secret=tok)
     return f"https://raw.githubusercontent.com/{repo}/{sh(['git', 'rev-parse', 'HEAD'], d)}/{name}"
 
 CFG = json.loads((ROOT / "config.json").read_text())
@@ -63,11 +68,14 @@ def next_story(data):
         return f, s
     return None, None
 
-def prepare(dry=False):
+def prepare(dry=False, story_file=None):
     data = history.load(); d = today()
     if not dry and any(e.get("publish_date") == d and e["status"] in ("ready", "publishing", "published") for e in data["episodes"]):
         log(f"an episode is already prepared/published for {d}; nothing to do"); return 0
-    f, story = next_story(data)
+    if story_file and dry:                      # dry run of one named story (no approval needed because nothing is ever published or recorded)
+        f = str(ROOT / story_file); story = json.loads(Path(f).read_text(encoding="utf-8")); errs = problems(story) + ([x] if (x := history.find_duplicate(story, data)) else [])
+        if errs: log("cannot dry-run: " + "; ".join(errs)); return 1
+    else: f, story = next_story(data)
     if not story:
         log("story queue is empty"); write_log(f"{d}-prepare", {"status": "queue_empty"})
         if os.environ.get("GITHUB_ACTIONS") and not dry: subprocess.run(["gh", "issue", "create", "--title", "FLUNE DEALS: story queue is empty", "--body", "No approved, unused story is left in stories/queue/. Add new stories to keep the daily Reel going."], cwd=ROOT)
@@ -82,7 +90,7 @@ def prepare(dry=False):
     if blocked_hash(sha256(video), data): log("this exact video was already published; refusing"); return 1
     name = ("dryrun-" if dry else "") + f"{d}-{story['id']}.mp4"; url = host_video(video, name)
     caption = story["caption"] + "\n\n" + " ".join(story["hashtags"])
-    if dry: log(f"DRY RUN OK: {story['id']} built and passed QC. video: {url}"); write_log(f"{d}-dryrun", {"story": story["id"], "video_url": url, "qc": qc}); git_commit_push(f"dry run {story['id']}"); return 0
+    if dry: log(f"DRY RUN OK: {story['id']} built and passed QC. video: {url}"); write_log(f"{d}-dryrun-{story['id']}", {"story": story["id"], "video_url": url, "qc": qc}); git_commit_push(f"dry run {story['id']}"); return 0
     history.record(story, data, "ready", publish_date=d, video_url=url, video_sha256=sha256(video), caption=caption, prepared_at=dt.datetime.now(dt.timezone.utc).isoformat()); history.save(data)
     write_log(f"{d}-prepare", {"status": "ready", "story": story["id"], "video_url": url}); git_commit_push(f"prepare {d}: {story['id']} ready"); log(f"READY: {story['id']} for {d}"); return 0
 
@@ -119,4 +127,4 @@ def publish_today(api=publish, now=None):
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
-    sys.exit(prepare("--dry-run" in sys.argv) if cmd == "prepare" else publish_today() if cmd == "publish" else print(__doc__) or 2)
+    sys.exit(prepare("--dry-run" in sys.argv, sys.argv[sys.argv.index("--story") + 1] if "--story" in sys.argv else None) if cmd == "prepare" else publish_today() if cmd == "publish" else print(__doc__) or 2)

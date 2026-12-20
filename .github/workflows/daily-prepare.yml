@@ -7,10 +7,11 @@ on:
   workflow_dispatch:
     inputs:
       dry_run: {description: "Dry run (build + QC + host video, change no history, publish nothing)", default: "true"}
+      story: {description: "Dry run only: a specific story file, e.g. stories/queue/ep004.json (blank = next approved story)", default: ""}
 permissions:
   contents: write
   issues: write
-concurrency: daily-reel
+concurrency: daily-reel-${{ github.event.inputs.story || 'scheduled' }}
 jobs:
   prepare:
     if: github.event_name == 'workflow_dispatch' || vars.DAILY_ENABLED == 'true'
@@ -27,7 +28,7 @@ jobs:
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
       - run: pip install pycairo numpy scipy soundfile librosa "optimum[openvino]" transformers snac
       - name: Prepare episode
-        run: python -m pipeline.daily prepare ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.dry_run != 'false') && '--dry-run' || '' }}
+        run: python -m pipeline.daily prepare ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.dry_run != 'false') && '--dry-run' || '' }} ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.dry_run != 'false' && github.event.inputs.story != '') && format('--story {0}', github.event.inputs.story) || '' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
