@@ -145,17 +145,22 @@ def subtitles(c, T):
     for wd in wts: ts.append(v0 + (v1 - v0) * acc / tot); acc += wd
     cur = max([n for n, x in enumerate(ts) if T >= x] or [-1]); y = 1545; who = WHO[i]
     nm = CAST[who]["name"]; w_ = tw(c, nm, 32); card(c, 540 - w_ / 2 - 26, y - 118, w_ + 52, 50, CAST[who]["top"], 25, False); text(c, nm, 540, y - 82, 32, "#ffffff")
-    rows = [[]]
-    for n, wd in enumerate(words):
-        if rows[-1] and tw(c, " ".join(words[m] for m, _ in rows[-1]) + " " + wd, 62) > 940: rows.append([])
-        rows[-1].append((n, wd))
-    wmax = max(tw(c, " ".join(w for _, w in r), 62) for r in rows); card(c, 540 - wmax / 2 - 30, y - 62, wmax + 60, len(rows) * 80 + 14, "#140a22", 34, False, .55)
+    def layout(fs):
+        rr_ = [[]]
+        for n, wd in enumerate(words):
+            if rr_[-1] and tw(c, " ".join(words[m] for m, _ in rr_[-1]) + " " + wd, fs) > 940: rr_.append([])
+            rr_[-1].append((n, wd))
+        return rr_
+    FS = 62; rows = layout(FS)
+    while len(rows) > 4 and FS > 42: FS -= 4; rows = layout(FS)     # long lines get a smaller font instead of running off the screen
+    LH = int(FS * 1.29)
+    wmax = max(tw(c, " ".join(w for _, w in r), FS) for r in rows); card(c, 540 - wmax / 2 - 30, y - 62, wmax + 60, len(rows) * LH + 14, "#140a22", 34, False, .55)
     for row in rows:
-        x = 540 - tw(c, " ".join(w for _, w in row), 62) / 2
+        x = 540 - tw(c, " ".join(w for _, w in row), FS) / 2
         for n, wd in row:
             a = 1 if n <= cur else .55; col = "#ffc933" if n == cur else "#ffffff"; sc = 1 + .08 * max(0, 1 - (T - ts[n]) * 8) if n == cur else 1
-            c.save(); wx = tw(c, wd, 62); c.translate(x + wx / 2, y); c.scale(sc, sc); text(c, wd, 0, 0, 62, col, 14, a=a); c.restore(); x += tw(c, wd + " ", 62)
-        y += 80
+            c.save(); wx = tw(c, wd, FS); c.translate(x + wx / 2, y); c.scale(sc, sc); text(c, wd, 0, 0, FS, col, 14, a=a); c.restore(); x += tw(c, wd + " ", FS)
+        y += LH
 def sparkles(c, T):
     for n in range(16):
         x = (n * 173 + T * (30 + n % 4 * 12)) % 1200 - 60; y = (n * 311 - T * (50 + n % 3 * 20)) % 2000 - 40; r = 4 + n % 3 * 3
