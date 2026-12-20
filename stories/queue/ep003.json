@@ -1,74 +1,74 @@
 {
- "id": "ep003",
- "date": "2026-12-21",
- "topic": "Download offline maps in Google Maps for areas without network",
- "title": "Bunny's bus trip and the offline map",
- "approved": false,
- "facts_verified": true,
- "sources": [
-  {
-   "url": "https://support.google.com/maps/answer/6291838?hl=en",
-   "checked_on": "2026-12-20",
-   "claim": "On Android: profile picture > Offline maps > Select your own map > Download. Offline navigation works if the whole route is inside the downloaded area; transit, bicycling and walking directions are unavailable offline; maps expire and can auto-update."
-  }
- ],
- "caption": "Network lekapothe map ela? 🚌📍\nBunny bus lo stuck ayite Teja oka trick cheppadu: Google Maps lo offline map download chesuko.\nCar navigation pani chesthundi (route antha downloaded area lo unte), kaani walking, cycling, transit directions offline lo raavu. Maps expire avutayi, auto-update on chesuko ✅\nIlaanti useful tricks kosam FLUNE DEALS ni follow avvandi! 🔥",
- "hashtags": [
-  "#FluneDeals",
-  "#TeluguTech",
-  "#GoogleMaps",
-  "#AndroidTips",
-  "#Tenglish"
- ],
- "phone": {
-  "header": "Maps",
-  "intro": "No network?",
-  "main": "Offline maps",
-  "sub": "Select your own map",
-  "pill": "Download",
-  "result_title": "Offline map",
-  "steps": [
-   "Profile > Offline maps",
-   "Select your own map",
-   "Download"
+  "id": "ep003",
+  "date": "2026-12-21",
+  "topic": "Download offline maps in Google Maps for areas without network",
+  "title": "Bunny's bus trip and the offline map",
+  "approved": false,
+  "facts_verified": true,
+  "sources": [
+    {
+      "url": "https://support.google.com/maps/answer/6291838?hl=en",
+      "checked_on": "2026-12-20",
+      "claim": "On Android: profile picture > Offline maps > Select your own map > Download. Offline navigation works if the whole route is inside the downloaded area; transit, bicycling and walking directions are unavailable offline; maps expire and can auto-update."
+    }
   ],
-  "stamp": "UPDATE BEFORE IT EXPIRES"
- },
- "lines": [
-  {
-   "speaker": "bunny",
-   "tenglish": "Arey Teja! Bus lo network ledu, Maps open avvatledu raa!",
-   "telugu": "అరేయ్ తేజా! బస్సు లో నెట్వర్క్ లేదు, మ్యాప్స్ ఓపెన్ అవ్వట్లేదు రా!"
+  "caption": "Network lekapothe map ela? 🚌📍\nBunny bus lo stuck ayite Teja oka trick cheppadu: Google Maps lo offline map download chesuko.\nCar navigation pani chesthundi (route antha downloaded area lo unte), kaani walking, cycling, transit directions offline lo raavu. Maps expire avutayi, auto-update on chesuko ✅\nIlaanti useful tricks kosam FLUNE DEALS ni follow avvandi! 🔥",
+  "hashtags": [
+    "#FluneDeals",
+    "#TeluguTech",
+    "#GoogleMaps",
+    "#AndroidTips",
+    "#Tenglish"
+  ],
+  "phone": {
+    "header": "Maps",
+    "intro": "No network?",
+    "main": "Offline maps",
+    "sub": "Select your own map",
+    "pill": "Download",
+    "result_title": "Offline map",
+    "steps": [
+      "Profile > Offline maps",
+      "Select your own map",
+      "Download"
+    ],
+    "stamp": "UPDATE BEFORE IT EXPIRES"
   },
-  {
-   "speaker": "teja",
-   "tenglish": "Tension padaku Bunny. Network unnappude Maps lo nee profile picture ni nokki, Offline maps select cheyyi.",
-   "telugu": "టెన్షన్ పడకు బన్నీ. నెట్వర్క్ ఉన్నప్పుడే మ్యాప్స్ లో నీ ప్రొఫైల్ పిక్చర్ ని నొక్కి, ఆఫ్లైన్ మ్యాప్స్ సెలెక్ట్ చెయ్యి."
-  },
-  {
-   "speaker": "teja",
-   "tenglish": "Akkada Select your own map nokki, nee area ni set chesi, Download nokku. Anthe!",
-   "telugu": "అక్కడ సెలెక్ట్ యువర్ ఓన్ మ్యాప్ నొక్కి, నీ ఏరియా ని సెట్ చేసి, డౌన్లోడ్ నొక్కు. అంతే!"
-  },
-  {
-   "speaker": "bunny",
-   "tenglish": "Arey wow! Network lekapoyina map pani chesthundi!",
-   "telugu": "అరే వావ్! నెట్వర్క్ లేకపోయినా మ్యాప్ పని చేస్తోంది!"
-  },
-  {
-   "speaker": "teja",
-   "tenglish": "Car navigation kuda vasthundi, route antha aa area lo unte. Kaani walking, cycling, transit directions offline lo raavu.",
-   "telugu": "కార్ నావిగేషన్ కూడా వస్తుంది, రూట్ అంతా ఆ ఏరియా లో ఉంటే. కానీ వాకింగ్, సైక్లింగ్, ట్రాన్సిట్ డైరెక్షన్స్ ఆఫ్లైన్ లో రావు."
-  },
-  {
-   "speaker": "bunny",
-   "tenglish": "Mari ee map eppatiki untundaa?",
-   "telugu": "మరి ఈ మ్యాప్ ఎప్పటికీ ఉంటుందా?"
-  },
-  {
-   "speaker": "teja",
-   "tenglish": "Ledu, offline maps expire avutayi. Auto-update on chesuko. Ilaanti tricks kosam FLUNE DEALS ni follow avvu!",
-   "telugu": "లేదు, ఆఫ్లైన్ మ్యాప్స్ గడువు ముగుస్తాయి. ఆటో అప్డేట్ ఆన్ చేసుకో. ఇలాంటి ట్రిక్స్ కోసం ఫ్లూన్ డీల్స్ ని ఫాలో అవ్వు!"
-  }
- ]
+  "lines": [
+    {
+      "speaker": "bunny",
+      "tenglish": "Arey Teja! Bus lo network ledu, Maps open avvatledu raa!",
+      "telugu": "అరేయ్ తేజా! బస్సు లో నెట్వర్క్ లేదు, మ్యాప్స్ ఓపెన్ అవ్వట్లేదు రా!"
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "Tension padaku Bunny. Network unnappude Maps lo nee profile picture ni nokki, Offline maps select cheyyi.",
+      "telugu": "టెన్షన్ పడకు బన్నీ. నెట్వర్క్ ఉన్నప్పుడే మ్యాప్స్ లో నీ ప్రొఫైల్ పిక్చర్ ని నొక్కి, ఆఫ్లైన్ మ్యాప్స్ సెలెక్ట్ చెయ్యి."
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "Akkada Select your own map nokki, nee area ni set chesi, Download nokku. Anthe!",
+      "telugu": "అక్కడ సెలెక్ట్ యువర్ ఓన్ మ్యాప్ నొక్కి, నీ ఏరియా ని సెట్ చేసి, డౌన్లోడ్ నొక్కు. అంతే!"
+    },
+    {
+      "speaker": "bunny",
+      "tenglish": "Arey wow! Network lekapoyina map pani chesthundi!",
+      "telugu": "అరే వావ్! నెట్వర్క్ లేకపోయినా మ్యాప్ పని చేస్తోంది!"
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "Car navigation kuda vasthundi, route antha aa area lo unte. Kaani walking, cycling, transit directions offline lo raavu.",
+      "telugu": "కార్ నావిగేషన్ కూడా వస్తుంది, రూట్ అంతా ఆ ఏరియా లో ఉంటే. కానీ వాకింగ్, సైక్లింగ్, ట్రాన్సిట్ డైరెక్షన్స్ ఆఫ్లైన్ లో రావు."
+    },
+    {
+      "speaker": "bunny",
+      "tenglish": "Mari ee map eppatiki untundaa?",
+      "telugu": "మరి ఈ మ్యాప్ ఎప్పటికీ ఉంటుందా?"
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "Ledu, expire avutundi. Auto-update on chesuko. Ilaanti tricks kosam FLUNE DEALS ni follow avvu!",
+      "telugu": "లేదు, ఎక్స్పైర్ అవుతుంది. ఆటో అప్డేట్ ఆన్ చేసుకో. ఇలాంటి ట్రిక్స్ కోసం ఫ్లూన్ డీల్స్ ని ఫాలో అవ్వు!"
+    }
+  ]
 }

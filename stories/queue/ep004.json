@@ -1,74 +1,74 @@
 {
- "id": "ep004",
- "date": "2026-12-22",
- "topic": "Scan notes to PDF with the Google Drive app on Android",
- "title": "Bunny's notes and the free scanner",
- "approved": false,
- "facts_verified": true,
- "sources": [
-  {
-   "url": "https://support.google.com/drive/answer/3145835?hl=en",
-   "checked_on": "2026-12-20",
-   "claim": "In the Drive app tap Camera, capture the document, adjust with Crop and rotate, Filter, Clean, add more pages, tap Done, choose .pdf or .jpg and Save."
-  }
- ],
- "caption": "Notes ni PDF cheyyalante scanner shop avasaram leda 📄📱\nBunny ki Teja cheppadu: Google Drive app lo Camera button tho notes scan chesi PDF ga save cheyochu.\nCrop, Filter, Clean tho adjust chesi, pages add chesi okate PDF cheyochu ✅\nIlaanti useful tricks kosam FLUNE DEALS ni follow avvandi! 🔥",
- "hashtags": [
-  "#FluneDeals",
-  "#TeluguTech",
-  "#GoogleDrive",
-  "#StudentTips",
-  "#Tenglish"
- ],
- "phone": {
-  "header": "Drive",
-  "intro": "Maths notes",
-  "main": "Chapter 4 notes",
-  "sub": "",
-  "pill": "Camera",
-  "result_title": "Save scan",
-  "steps": [
-   "Crop and rotate",
-   "Filter and Clean",
-   "Save as PDF"
+  "id": "ep004",
+  "date": "2026-12-22",
+  "topic": "Scan notes to PDF with the Google Drive app on Android",
+  "title": "Bunny's notes and the free scanner",
+  "approved": false,
+  "facts_verified": true,
+  "sources": [
+    {
+      "url": "https://support.google.com/drive/answer/3145835?hl=en",
+      "checked_on": "2026-12-20",
+      "claim": "In the Drive app tap Camera, capture the document, adjust with Crop and rotate, Filter, Clean, add more pages, tap Done, choose .pdf or .jpg and Save."
+    }
   ],
-  "stamp": "ADD PAGES, ONE PDF"
- },
- "lines": [
-  {
-   "speaker": "bunny",
-   "tenglish": "Arey Teja! Notes ni PDF cheyyali, scanner shop ki vellala?",
-   "telugu": "అరేయ్ తేజా! నోట్స్ ని పీడీఎఫ్ చెయ్యాలి, స్కానర్ షాప్ కి వెళ్ళాలా?"
+  "caption": "Repu exam, xerox shop close ayinda? Notes ni PDF cheyyadaniki shop avasaram ledu 📄📱\nBunny ki Teja cheppadu: Google Drive app lo Camera button tho notes scan chesi PDF ga save cheyochu.\nCrop, Filter, Clean tho adjust chesi, pages add chesi okate PDF cheyochu ✅\nIlaanti useful tricks kosam FLUNE DEALS ni follow avvandi! 🔥",
+  "hashtags": [
+    "#FluneDeals",
+    "#TeluguTech",
+    "#GoogleDrive",
+    "#StudentTips",
+    "#Tenglish"
+  ],
+  "phone": {
+    "header": "Drive",
+    "intro": "Exam tomorrow",
+    "main": "Chapter 4 notes",
+    "sub": "",
+    "pill": "Camera",
+    "result_title": "Save scan",
+    "steps": [
+      "Crop and rotate",
+      "Filter and Clean",
+      "Save as PDF"
+    ],
+    "stamp": "ADD PAGES, ONE PDF"
   },
-  {
-   "speaker": "teja",
-   "tenglish": "Avasaram ledu Bunny. Nee phone lo Google Drive app open chesi, kinda Camera button nokku.",
-   "telugu": "అవసరం లేదు బన్నీ. నీ ఫోన్ లో గూగుల్ డ్రైవ్ యాప్ ఓపెన్ చేసి, కింద కెమెరా బటన్ నొక్కు."
-  },
-  {
-   "speaker": "teja",
-   "tenglish": "Notes meeda camera pettu, photo teeyi. Crop sari chesi, Done nokku.",
-   "telugu": "నోట్స్ మీద కెమెరా పెట్టి, ఫోటో తీయి. క్రాప్ సరి చేసి, డన్ నొక్కు."
-  },
-  {
-   "speaker": "bunny",
-   "tenglish": "Arey wow! Inta easy ga?",
-   "telugu": "అరే వావ్! ఇంత ఈజీ గానా?"
-  },
-  {
-   "speaker": "teja",
-   "tenglish": "Save chesetappudu PDF leda JPG select cheskovachu. Kotta pages kuda add chesi, okate PDF cheyochu.",
-   "telugu": "సేవ్ చేసేటప్పుడు పీడీఎఫ్ లేదా జేపీజీ సెలెక్ట్ చేసుకోవచ్చు. కొత్త పేజీలు కూడా యాడ్ చేసి, ఒకటే పీడీఎఫ్ చేయొచ్చు."
-  },
-  {
-   "speaker": "bunny",
-   "tenglish": "Mari scan clear ga lekapothe?",
-   "telugu": "మరి స్కాన్ క్లియర్ గా లేకపోతే?"
-  },
-  {
-   "speaker": "teja",
-   "tenglish": "Crop, Filter, Clean tho sari chesi, kavalante retake cheyyi. Ilaanti tricks kosam FLUNE DEALS ni follow avvu!",
-   "telugu": "క్రాప్, ఫిల్టర్, క్లీన్ తో సరి చేసి, కావాలంటే రీటేక్ చెయ్యి. ఇలాంటి ట్రిక్స్ కోసం ఫ్లూన్ డీల్స్ ని ఫాలో అవ్వు!"
-  }
- ]
+  "lines": [
+    {
+      "speaker": "bunny",
+      "tenglish": "Arey Teja! Repu exam, friends ki notes PDF pampali, xerox shop close ayindi raa!",
+      "telugu": "అరేయ్ తేజా! రేపు ఎగ్జామ్, ఫ్రెండ్స్ కి నోట్స్ పీడీఎఫ్ పంపాలి, జిరాక్స్ షాప్ క్లోజ్ అయింది రా!"
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "Avasaram ledu Bunny. Nee phone lo Google Drive app open chesi, kinda Camera button nokku.",
+      "telugu": "అవసరం లేదు బన్నీ. నీ ఫోన్ లో గూగుల్ డ్రైవ్ యాప్ ఓపెన్ చేసి, కింద కెమెరా బటన్ నొక్కు."
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "Notes meeda camera pettu, photo teeyi. Crop sari chesi, Done nokku.",
+      "telugu": "నోట్స్ మీద కెమెరా పెట్టి, ఫోటో తీయి. క్రాప్ సరి చేసి, డన్ నొక్కు."
+    },
+    {
+      "speaker": "bunny",
+      "tenglish": "Arey wow! Inta easy ga?",
+      "telugu": "అరే వావ్! ఇంత ఈజీ గానా?"
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "Save chesetappudu PDF leda JPG select cheskovachu. Kotta pages kuda add chesi, okate PDF cheyochu.",
+      "telugu": "సేవ్ చేసేటప్పుడు పీడీఎఫ్ లేదా జేపీజీ సెలెక్ట్ చేసుకోవచ్చు. కొత్త పేజీలు కూడా యాడ్ చేసి, ఒకటే పీడీఎఫ్ చేయొచ్చు."
+    },
+    {
+      "speaker": "bunny",
+      "tenglish": "Mari scan clear ga lekapothe?",
+      "telugu": "మరి స్కాన్ క్లియర్ గా లేకపోతే?"
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "Crop, Filter, Clean tho sari chesi, kavalante retake cheyyi. Ilaanti tricks kosam FLUNE DEALS ni follow avvu!",
+      "telugu": "క్రాప్, ఫిల్టర్, క్లీన్ తో సరి చేసి, కావాలంటే రీటేక్ చెయ్యి. ఇలాంటి ట్రిక్స్ కోసం ఫ్లూన్ డీల్స్ ని ఫాలో అవ్వు!"
+    }
+  ]
 }

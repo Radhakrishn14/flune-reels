@@ -1,73 +1,79 @@
 {
- "id": "ep006",
- "date": "2026-12-24",
- "topic": "Translate text with your phone camera using the Google Translate app",
- "title": "Bunny's board and the camera translator",
- "approved": false,
- "facts_verified": true,
- "sources": [
-  {
-   "url": "https://support.google.com/translate/answer/6142483?hl=en",
-   "checked_on": "2026-12-20",
-   "claim": "In the Translate app set From and To languages, tap Camera, point at text and tap Shutter. Downloaded languages work offline. Accuracy depends on clear text; use the flash in low light."
-  }
- ],
- "caption": "Board meeda em rasaro ardham kaaledha? 📷🌐\nBunny ki Teja cheppadu: Google Translate app lo Camera tho text translate cheyochu.\nLanguages download chesukunte offline lo kuda pani chesthundi, kaani text clear ga undali, important vishayalu double check chesuko ✅\nIlaanti useful tricks kosam FLUNE DEALS ni follow avvandi! 🔥",
- "hashtags": [
-  "#FluneDeals",
-  "#TeluguTech",
-  "#GoogleTranslate",
-  "#AndroidTips",
-  "#Tenglish"
- ],
- "phone": {
-  "header": "Translate",
-  "intro": "Camera",
-  "main": "Sortie de secours",
-  "sub": "Entrée interdite",
-  "pill": "Shutter",
-  "result_title": "Translation",
-  "steps": [
-   "Emergency exit",
-   "No entry"
+  "id": "ep006",
+  "date": "2026-12-24",
+  "topic": "Translate text with your phone camera using the Google Translate app",
+  "title": "Bunny's board and the camera translator",
+  "approved": false,
+  "facts_verified": true,
+  "sources": [
+    {
+      "url": "https://support.google.com/translate/answer/6142483?hl=en",
+      "checked_on": "2026-12-20",
+      "claim": "In the Translate app set From and To languages, tap Camera, point at text and tap Shutter. Downloaded languages work offline. Accuracy depends on clear text; use the flash in low light."
+    },
+    {
+      "url": "https://india.googleblog.com/2017/09/making-google-translate-betterand-more.html",
+      "checked_on": "2026-12-20",
+      "claim": "Google India blog (Sept 2017): instant camera (Word Lens) translation of signs and menus from English to Telugu (and 6 other Indian languages) with offline language packs. The current help page lists no languages, so test on your phone."
+    }
   ],
-  "stamp": "DOUBLE-CHECK IMPORTANT TEXT"
- },
- "lines": [
-  {
-   "speaker": "bunny",
-   "tenglish": "Arey Teja! Ee board meeda em raasaro naaku ardham kaavatledu raa!",
-   "telugu": "అరేయ్ తేజా! ఈ బోర్డ్ మీద ఏం రాశారో నాకు అర్థం కావట్లేదు రా!"
+  "caption": "Notice board English lo undi, ardham kaaledha? 📷🌐\nBunny ki Teja cheppadu: Google Translate app lo Camera tho text translate cheyochu.\nLanguages download chesukunte offline lo kuda pani chesthundi, kaani text clear ga undali, important vishayalu double check chesuko ✅\nIlaanti useful tricks kosam FLUNE DEALS ni follow avvandi! 🔥",
+  "hashtags": [
+    "#FluneDeals",
+    "#TeluguTech",
+    "#GoogleTranslate",
+    "#AndroidTips",
+    "#Tenglish"
+  ],
+  "phone": {
+    "header": "Translate",
+    "intro": "Camera",
+    "main": "NO PARKING",
+    "sub": "Vehicles will be towed",
+    "pill": "Shutter",
+    "result_title": "Languages",
+    "steps": [
+      "From: English",
+      "To: Telugu",
+      "Tap Shutter"
+    ],
+    "stamp": "DOUBLE-CHECK IMPORTANT TEXT"
   },
-  {
-   "speaker": "teja",
-   "tenglish": "Aagu Bunny. Translate app open chesi, From, To languages set chesuko, tarvata Camera nokku.",
-   "telugu": "ఆగు బన్నీ. ట్రాన్స్లేట్ యాప్ ఓపెన్ చేసి, ఫ్రమ్, టు లాంగ్వేజెస్ సెట్ చేసుకుని, తర్వాత కెమెరా నొక్కు."
-  },
-  {
-   "speaker": "teja",
-   "tenglish": "Board meeda camera pettu, Shutter button nokku. Anthe!",
-   "telugu": "బోర్డ్ మీద కెమెరా పెట్టి, షట్టర్ బటన్ నొక్కు. అంతే!"
-  },
-  {
-   "speaker": "bunny",
-   "tenglish": "Arey wow! Board naa language lo kanipistundi!",
-   "telugu": "అరే వావ్! బోర్డ్ నా భాషలో కనిపిస్తోంది!"
-  },
-  {
-   "speaker": "teja",
-   "tenglish": "Languages download chesukunte, internet lekapoyina camera translation pani chesthundi. Kaani text clear ga undali.",
-   "telugu": "లాంగ్వేజెస్ డౌన్లోడ్ చేసుకుంటే, ఇంటర్నెట్ లేకపోయినా కెమెరా ట్రాన్స్లేషన్ పని చేస్తుంది. కానీ టెక్స్ట్ క్లియర్ గా ఉండాలి."
-  },
-  {
-   "speaker": "bunny",
-   "tenglish": "Mari translation thappu aithe?",
-   "telugu": "మరి ట్రాన్స్లేషన్ తప్పు అయితే?"
-  },
-  {
-   "speaker": "teja",
-   "tenglish": "Important vishayalu ki double check chesuko, light takkuva unte flash vaadu. Ilaanti tricks kosam FLUNE DEALS ni follow avvu!",
-   "telugu": "ముఖ్యమైన విషయాలకు డబుల్ చెక్ చేసుకో, లైట్ తక్కువగా ఉంటే ఫ్లాష్ వాడు. ఇలాంటి ట్రిక్స్ కోసం ఫ్లూన్ డీల్స్ ని ఫాలో అవ్వు!"
-  }
- ]
+  "lines": [
+    {
+      "speaker": "bunny",
+      "tenglish": "Arey Teja! Ee notice board English lo undi, naaku Telugu lo kaavali raa!",
+      "telugu": "అరేయ్ తేజా! ఈ నోటీస్ బోర్డ్ ఇంగ్లీష్ లో ఉంది, నాకు తెలుగు లో కావాలి రా!"
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "Aagu Bunny. Translate app open chesi, From, To languages set chesuko, tarvata Camera nokku.",
+      "telugu": "ఆగు బన్నీ. ట్రాన్స్లేట్ యాప్ ఓపెన్ చేసి, ఫ్రమ్, టు లాంగ్వేజెస్ సెట్ చేసుకుని, తర్వాత కెమెరా నొక్కు."
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "Board meeda camera pettu, Shutter button nokku. Anthe!",
+      "telugu": "బోర్డ్ మీద కెమెరా పెట్టి, షట్టర్ బటన్ నొక్కు. అంతే!"
+    },
+    {
+      "speaker": "bunny",
+      "tenglish": "Arey wow! Board naa language lo kanipistundi!",
+      "telugu": "అరే వావ్! బోర్డ్ నా భాషలో కనిపిస్తోంది!"
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "Languages download chesukunte, internet lekapoyina camera translation pani chesthundi. Kaani text clear ga undali.",
+      "telugu": "లాంగ్వేజెస్ డౌన్లోడ్ చేసుకుంటే, ఇంటర్నెట్ లేకపోయినా కెమెరా ట్రాన్స్లేషన్ పని చేస్తుంది. కానీ టెక్స్ట్ క్లియర్ గా ఉండాలి."
+    },
+    {
+      "speaker": "bunny",
+      "tenglish": "Mari translation thappu aithe?",
+      "telugu": "మరి ట్రాన్స్లేషన్ తప్పు అయితే?"
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "Important vishayalu ki double check chesuko, light takkuva unte flash vaadu. Ilaanti tricks kosam FLUNE DEALS ni follow avvu!",
+      "telugu": "ముఖ్యమైన విషయాలకు డబుల్ చెక్ చేసుకో, లైట్ తక్కువగా ఉంటే ఫ్లాష్ వాడు. ఇలాంటి ట్రిక్స్ కోసం ఫ్లూన్ డీల్స్ ని ఫాలో అవ్వు!"
+    }
+  ]
 }
