@@ -35,7 +35,10 @@ class T(unittest.TestCase):
         os.environ.pop("IG_ACCESS_TOKEN"); api = FakeAPI(); self.assertEqual(daily.publish_today(api), 1); self.assertEqual(api.calls, [])
     def test_queue_skips_used_and_duplicate_topics(self):
         import glob as g
-        self.assertIsNone(daily.next_story({"episodes": []})[1], "unapproved stories must never be picked")
+        real0 = daily.json.loads
+        daily.json.loads = lambda t, *a, **k: {**real0(t, *a, **k), "approved": False}
+        try: self.assertIsNone(daily.next_story({"episodes": []})[1], "unapproved stories must never be picked")
+        finally: daily.json.loads = real0
         orig = daily.problems; ap = lambda s: orig(s)
         import pipeline.daily as dm; real = dm.json.loads
         def approve(txt, *a, **k): o = real(txt, *a, **k); o["approved"] = True if isinstance(o, dict) and o.get("id", "").startswith("ep00") else o.get("approved") if isinstance(o, dict) else o; return o
@@ -47,4 +50,17 @@ class T(unittest.TestCase):
         self.data["episodes"].append({"id": "old", "topic": "other", "title": "o", "status": "published", "video_sha256": self.sha}); api = FakeAPI(); self.assertEqual(daily.publish_today(api), 1); self.assertNotIn("create", api.calls)
     def test_episode_one_hash_is_on_never_list(self):
         self.assertTrue(daily.blocked_hash("8db0dfdfe3634b4a5c2aff0401d697e5e2491122539b2fdeced6f81304c09816", {"episodes": []}))
+    def test_failed_story_is_skipped_reported_and_next_one_tried(self):
+        import subprocess as sp
+        self.data = {"episodes": []}; history.load = lambda *a, **k: self.data
+        stories = [{"id": "z1", "topic": "alpha topic one", "title": "a", "lines": [{"tenglish": "a b"}], "caption": "c", "hashtags": ["#x"]}, {"id": "z2", "topic": "beta other thing", "title": "b", "lines": [{"tenglish": "c d"}], "caption": "c", "hashtags": ["#x"]}]
+        calls = []; seq = iter(stories)
+        orig_ns, orig_run = daily.next_story, daily.subprocess.run; self.addCleanup(lambda: (setattr(daily, "next_story", orig_ns), setattr(daily.subprocess, "run", orig_run)))
+        daily.next_story = lambda data: ("f", next(seq))
+        def fake_run(cmd, *a, **k):
+            calls.append(cmd); return type("R", (), {"returncode": 1})()
+        daily.subprocess.run = fake_run; os.environ.pop("GITHUB_ACTIONS", None)
+        self.assertEqual(daily.prepare(), 1)
+        self.assertEqual([e["status"] for e in self.data["episodes"]], ["failed", "failed"])
+        self.assertFalse([e for e in self.data["episodes"] if e["status"] in ("ready", "published")])
 if __name__ == "__main__": unittest.main()

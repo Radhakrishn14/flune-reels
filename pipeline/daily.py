@@ -75,24 +75,32 @@ def prepare(dry=False, story_file=None):
     if story_file and dry:                      # dry run of one named story (no approval needed because nothing is ever published or recorded)
         f = str(ROOT / story_file); story = json.loads(Path(f).read_text(encoding="utf-8")); errs = problems(story) + ([x] if (x := history.find_duplicate(story, data)) else [])
         if errs: log("cannot dry-run: " + "; ".join(errs)); return 1
-    else: f, story = next_story(data)
-    if not story:
-        log("story queue is empty"); write_log(f"{d}-prepare", {"status": "queue_empty"})
-        if os.environ.get("GITHUB_ACTIONS") and not dry: subprocess.run(["gh", "issue", "create", "--title", "FLUNE DEALS: story queue is empty", "--body", "No approved, unused story is left in stories/queue/. Add new stories to keep the daily Reel going."], cwd=ROOT)
-        git_commit_push(f"prepare {d}: queue empty"); return 0
-    out = str(ROOT / "out" / story["id"]); shutil.rmtree(out, ignore_errors=True)
-    r = subprocess.run([sys.executable, "-m", "pipeline.make_episode", f, out], cwd=ROOT)
-    qcp = Path(out) / "qc.json"; qc = json.loads(qcp.read_text()) if qcp.exists() else {"passed": False, "failed": ["no qc.json"]}
-    if r.returncode or not qc.get("passed"):
-        write_log(f"{d}-prepare", {"status": "failed", "story": story["id"], "returncode": r.returncode, "qc_failed": qc.get("failed")}); git_commit_push(f"prepare {d}: {story['id']} failed, nothing will be published")
-        log("episode failed generation or QC; it will NOT be published"); return 1
-    video = f"{out}/episode.mp4"
-    if blocked_hash(sha256(video), data): log("this exact video was already published; refusing"); return 1
-    name = ("dryrun-" if dry else "") + f"{d}-{story['id']}.mp4"; url = host_video(video, name)
-    caption = story["caption"] + "\n\n" + " ".join(story["hashtags"])
-    if dry: log(f"DRY RUN OK: {story['id']} built and passed QC. video: {url}"); write_log(f"{d}-dryrun-{story['id']}", {"story": story["id"], "video_url": url, "qc": qc}); git_commit_push(f"dry run {story['id']}"); return 0
-    history.record(story, data, "ready", publish_date=d, video_url=url, video_sha256=sha256(video), caption=caption, prepared_at=dt.datetime.now(dt.timezone.utc).isoformat()); history.save(data)
-    write_log(f"{d}-prepare", {"status": "ready", "story": story["id"], "video_url": url}); git_commit_push(f"prepare {d}: {story['id']} ready"); log(f"READY: {story['id']} for {d}"); return 0
+    for attempt in range(1 if (dry or story_file) else 2):    # a story that fails QC is skipped and reported; the next approved story gets one try in the same run
+        if not (story_file and dry): f, story = next_story(data)
+        if not story:
+            log("story queue is empty"); write_log(f"{d}-prepare", {"status": "queue_empty"})
+            if os.environ.get("GITHUB_ACTIONS") and not dry: subprocess.run(["gh", "issue", "create", "--title", "FLUNE DEALS: story queue is empty", "--body", "No approved, unused story is left in stories/queue/. Add new stories to keep the daily Reel going."], cwd=ROOT)
+            git_commit_push(f"prepare {d}: queue empty"); return 0
+        out = str(ROOT / "out" / story["id"]); shutil.rmtree(out, ignore_errors=True)
+        r = subprocess.run([sys.executable, "-m", "pipeline.make_episode", f, out], cwd=ROOT)
+        qcp = Path(out) / "qc.json"; qc = json.loads(qcp.read_text()) if qcp.exists() else {"passed": False, "failed": ["no qc.json"]}
+        if r.returncode or not qc.get("passed"):
+            write_log(f"{d}-prepare-{story['id']}", {"status": "failed", "story": story["id"], "returncode": r.returncode, "qc_failed": qc.get("failed")})
+            log(f"{story['id']} failed generation or QC; it will NOT be published")
+            if not dry:
+                history.record(story, data, "failed", qc_failed=qc.get("failed"), failed_on=d); history.save(data)    # recorded so it is skipped from now on
+                if os.environ.get("GITHUB_ACTIONS"): subprocess.run(["gh", "issue", "create", "--title", f"FLUNE DEALS: {story['id']} failed quality checks and was skipped", "--body", f"Failed checks: {qc.get('failed')}. Nothing was published for it. The next approved story is tried automatically."], cwd=ROOT)
+                git_commit_push(f"prepare {d}: {story['id']} failed, skipped, nothing published")
+            if dry or story_file: return 1
+            continue
+        video = f"{out}/episode.mp4"
+        if blocked_hash(sha256(video), data): log("this exact video was already published; refusing"); return 1
+        name = ("dryrun-" if dry else "") + f"{d}-{story['id']}.mp4"; url = host_video(video, name)
+        caption = story["caption"] + "\n\n" + " ".join(story["hashtags"])
+        if dry: log(f"DRY RUN OK: {story['id']} built and passed QC. video: {url}"); write_log(f"{d}-dryrun-{story['id']}", {"story": story["id"], "video_url": url, "qc": qc}); git_commit_push(f"dry run {story['id']}"); return 0
+        history.record(story, data, "ready", publish_date=d, video_url=url, video_sha256=sha256(video), caption=caption, prepared_at=dt.datetime.now(dt.timezone.utc).isoformat()); history.save(data)
+        write_log(f"{d}-prepare", {"status": "ready", "story": story["id"], "video_url": url}); git_commit_push(f"prepare {d}: {story['id']} ready"); log(f"READY: {story['id']} for {d}"); return 0
+    return 1
 
 def publish_today(api=publish, now=None):
     data = history.load(); d = today(); mine = [e for e in data["episodes"] if e.get("publish_date") == d]
