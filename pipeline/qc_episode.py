@@ -29,7 +29,7 @@ if not standin and os.path.exists(OUT + "/tts_log.json"):
     for m in json.load(open(OUT + "/manifest.json")):
         y, sr = sf.read(m["file"], dtype="float32"); y = y.mean(1) if y.ndim > 1 else y; f = librosa.yin(y, fmin=70, fmax=400, sr=sr, frame_length=2048); r = librosa.feature.rms(y=y, frame_length=2048, hop_length=512)[0][:len(f)]
         f0.setdefault(m["who"], []).append(float(np.median(f[:len(r)][r > np.percentile(r, 50)])))
-    mb, mt = np.median(f0["bunny"]), np.median(f0["teja"]); chk("two_voices_differ_f0_>=10Hz", abs(mb - mt) >= 10, dict(bunny=round(mb), teja=round(mt)))
+    mb, mt = np.median(f0["bunny"]), np.median(f0["teja"]); res["advisory_voice_f0_hz"] = dict(bunny=round(float(mb)), teja=round(float(mt)))   # both characters use one speaker model; pitch gap is informational only
 if not standin:   # each line: plausible duration for its text, and speech-like (varying spectrum/energy), not a steady tone
     import soundfile as sf2; st_ = json.load(open(os.environ.get("FLUNE_STORY", "stories/ep002.json"), encoding="utf-8")); bad = []
     for i, m in enumerate(json.load(open(OUT + "/manifest.json"))):

@@ -85,21 +85,27 @@ def draw_char(c, who, T, f, k, x, y, scale, walk=None):
 
 # ---------- phone prop: the Circle to Search demo (generic illustration, not a real app screenshot) ----------
 PX, PY, PW, PH = 540, 85, 400, 540
+PH_DEF = dict(header="Maths  -  Homework", intro="Solve for x:", main="2x + 6 = 14", sub="", pill="Circle to Search", result_title="Step-by-step", steps=["2x = 14 - 6", "2x = 8", "x = 4"], stamp="TRY FIRST, THEN CHECK")
+PHN = dict(PH_DEF, **STORY.get("phone", {}))
+def fit(c, t, size, maxw):
+    while size > 22 and tw(c, t, size) > maxw: size -= 2
+    return size
 def phone(c, T):
     t = T - EV["phone_in"]
     if t < 0 or T > TL["total"] - 1.4: return
     s = pop(t * 3.2); c.save(); c.translate(PX, PY + PH / 2); c.scale(s, s); c.translate(0, -PH / 2)
     card(c, -PW / 2, 0, PW, PH, "#0d1224", 44); sx, sy, sw, sh = -PW / 2 + 16, 18, PW - 32, PH - 36
     c.save(); rr(c, sx, sy, sw, sh, 30); c.clip(); grad(c, "#f7f3e8", "#efe6d2", sy, sy + sh, sx, sx + sw)
-    text(c, "Maths  -  Homework", 0, sy + 52, 26, "#6b5b4a")
+    text(c, PHN["header"], 0, sy + 52, 26, "#6b5b4a")
     for k in range(3): c.rectangle(sx + 26, sy + 80 + k * 18, sw - 52 - k * 60, 6); c.set_source_rgba(.6, .55, .48, .35); c.fill()
-    text(c, "Solve for x:", 0, sy + 190, 32, "#2b2433"); text(c, "2x + 6 = 14", 0, sy + 250, 54, "#1b1530")
+    text(c, PHN["intro"], 0, sy + 190, 32, "#2b2433"); text(c, PHN["main"], 0, sy + 250, fit(c, PHN["main"], 54, 330), "#1b1530")
+    if PHN["sub"]: text(c, PHN["sub"], 0, sy + 292, fit(c, PHN["sub"], 28, 330), "#6b5b4a")
     for k in range(4): c.rectangle(sx + 26, sy + 300 + k * 18, sw - 52 - (k % 2) * 90, 6); c.set_source_rgba(.6, .55, .48, .3); c.fill()
     th = T - EV["hold"]; tc = T - EV["circle"]; tr = T - EV["wow"] - .15
     if th >= 0 and tr < .2:                                                    # press-and-hold glow along the bottom edge + search pill
         a = min(1, th * 3) * (.7 + .3 * math.sin(T * 6)); g = cairo.LinearGradient(0, sy + sh - 150, 0, sy + sh); g.add_color_stop_rgba(0, *rgb("#4285f4", 0)); g.add_color_stop_rgba(.5, *rgb("#a259ff", .5 * a)); g.add_color_stop_rgba(1, *rgb("#ff5e8a", .8 * a))
         c.set_source(g); c.rectangle(sx, sy + sh - 150, sw, 150); c.fill()
-        card(c, sx + 40, sy + sh - 72, sw - 80, 48, "#ffffff", 24, False, min(1, th * 3)); text(c, "Circle to Search", 0, sy + sh - 38, 24, "#4a3f66", a=min(1, th * 3))
+        card(c, sx + 40, sy + sh - 72, sw - 80, 48, "#ffffff", 24, False, min(1, th * 3)); text(c, PHN["pill"], 0, sy + sh - 38, 24, "#4a3f66", a=min(1, th * 3))
     if tc >= 0:                                                                 # finger draws a circle around the equation
         p = ease(tc / .9); ang = p * 2 * math.pi; cx, cy, rx, ry = 0, sy + 238, 160, 50
         c.set_line_width(9); c.set_line_cap(1); c.set_source_rgba(*rgb("#ff5e8a", min(1, 1.2 - max(0, tr))))
@@ -109,14 +115,14 @@ def phone(c, T):
         if p < 1: ell(c, cx + rx * math.sin(ang), cy - ry * math.cos(ang), 16, 16, "#ffffff", False, .85)
     if tr >= 0:                                                                 # result sheet slides up with the steps
         q = ease(tr / .5); top = sy + sh - (sh * .54) * q; card(c, sx, top, sw, sh, "#ffffff", 30, False)
-        c.rectangle(-30, top + 12, 60, 6); c.set_source_rgba(.75, .75, .8, 1); c.fill(); text(c, "Step-by-step", 0, top + 58, 28, "#1b1530")
-        for j, ln in enumerate(("2x = 14 - 6", "2x = 8", "x = 4")):
+        c.rectangle(-30, top + 12, 60, 6); c.set_source_rgba(.75, .75, .8, 1); c.fill(); text(c, PHN["result_title"], 0, top + 58, 28, "#1b1530")
+        for j, ln in enumerate(PHN["steps"]):
             u = pop((T - EV["steps"] - j * .7) * 4)
-            if u > 0: c.save(); c.translate(0, top + 118 + j * 62); c.scale(u, u); text(c, ln, 0, 0, 40 if j < 2 else 50, "#1b1530" if j < 2 else "#1f9d63"); c.restore()
+            if u > 0: c.save(); c.translate(0, top + 118 + j * 62); c.scale(u, u); text(c, ln, 0, 0, fit(c, ln, 40 if j < len(PHN["steps"]) - 1 else 46, 340), "#1b1530" if j < len(PHN["steps"]) - 1 else "#1f9d63"); c.restore()
     c.restore()
     tt_ = T - EV["tip"]
     if tt_ >= 0:                                                                # final tip stamp
-        c.save(); c.translate(70, -30); c.rotate(-.04); u = pop(tt_ * 4); c.scale(u, u); w_ = tw(c, "TRY FIRST, THEN CHECK", 34) + 50; card(c, -w_ / 2, -34, w_, 68, "#3ddc97", 34, True); text(c, "TRY FIRST, THEN CHECK", 0, 12, 34, "#0b2a1c"); c.restore()
+        c.save(); c.translate(70, -30); c.rotate(-.04); u = pop(tt_ * 4); c.scale(u, u); w_ = tw(c, PHN["stamp"], 34) + 50; card(c, -w_ / 2, -34, w_, 68, "#3ddc97", 34, True); text(c, PHN["stamp"], 0, 12, 34, "#0b2a1c"); c.restore()
     c.restore()
 
 def wow(c, T):

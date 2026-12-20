@@ -1,0 +1,74 @@
+{
+ "id": "ep005",
+ "date": "2026-12-23",
+ "topic": "Clear junk files with Files by Google to free phone storage",
+ "title": "Bunny's full phone and the junk clean",
+ "approved": true,
+ "facts_verified": true,
+ "sources": [
+  {
+   "url": "https://support.google.com/files/answer/9713869?hl=en",
+   "checked_on": "2026-12-20",
+   "claim": "In Files by Google: Menu > Clean > Junk files card > Clean, then confirm with Clear. Deletion is permanent; app settings are not affected."
+  }
+ ],
+ "caption": "Phone storage full ayinda? 📵\nBunny ki Teja cheppadu: Files by Google app lo Clean ki velli Junk files clear cheyochu.\nConfirm chesaaka mathrame delete avutundi, kaani delete permanent ga untundi, kabatti jagratta ✅\nIlaanti useful tricks kosam FLUNE DEALS ni follow avvandi! 🔥",
+ "hashtags": [
+  "#FluneDeals",
+  "#TeluguTech",
+  "#FilesByGoogle",
+  "#AndroidTips",
+  "#Tenglish"
+ ],
+ "phone": {
+  "header": "Files",
+  "intro": "Storage almost full",
+  "main": "Junk files",
+  "sub": "Temporary app files",
+  "pill": "Clean",
+  "result_title": "Clean",
+  "steps": [
+   "Menu > Clean",
+   "Junk files > Clean",
+   "Confirm: Clear"
+  ],
+  "stamp": "DELETES PERMANENTLY"
+ },
+ "lines": [
+  {
+   "speaker": "bunny",
+   "tenglish": "Arey Teja! Phone storage full ayindi, photo teeyalekapothunna!",
+   "telugu": "అరేయ్ తేజా! ఫోన్ స్టోరేజ్ ఫుల్ అయింది, ఫోటో తీయలేకపోతున్నా!"
+  },
+  {
+   "speaker": "teja",
+   "tenglish": "Files by Google app open chesi, Menu lo Clean ki vellu.",
+   "telugu": "ఫైల్స్ బై గూగుల్ యాప్ ఓపెన్ చేసి, మెనూ లో క్లీన్ కి వెళ్ళు."
+  },
+  {
+   "speaker": "teja",
+   "tenglish": "Junk files card meeda Clean button nokki, tarvata Clear nokku.",
+   "telugu": "జంక్ ఫైల్స్ కార్డ్ మీద క్లీన్ బటన్ నొక్కి, తర్వాత క్లియర్ నొక్కు."
+  },
+  {
+   "speaker": "bunny",
+   "tenglish": "Arey wow! Storage khaali avthundi!",
+   "telugu": "అరే వావ్! స్టోరేజ్ ఖాళీ అవుతోంది!"
+  },
+  {
+   "speaker": "teja",
+   "tenglish": "Junk ante apps save chesukune temporary files. Avi permanent ga delete avutayi, kaani app settings ki em kaadu.",
+   "telugu": "జంక్ అంటే యాప్స్ సేవ్ చేసుకునే టెంపరరీ ఫైల్స్. అవి పర్మనెంట్ గా డిలీట్ అవుతాయి, కానీ యాప్ సెట్టింగ్స్ కి ఏం కాదు."
+  },
+  {
+   "speaker": "bunny",
+   "tenglish": "Mari ventane delete aipothaya?",
+   "telugu": "మరి వెంటనే డిలీట్ అయిపోతాయా?"
+  },
+  {
+   "speaker": "teja",
+   "tenglish": "Ledu, confirm dialog vastundi, Clear nokkithene delete avutayi. Ilaanti tricks kosam FLUNE DEALS ni follow avvu!",
+   "telugu": "లేదు, కన్ఫర్మ్ డైలాగ్ వస్తుంది, క్లియర్ నొక్కితేనే డిలీట్ అవుతాయి. ఇలాంటి ట్రిక్స్ కోసం ఫ్లూన్ డీల్స్ ని ఫాలో అవ్వు!"
+  }
+ ]
+}

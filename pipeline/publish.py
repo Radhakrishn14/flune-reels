@@ -23,3 +23,11 @@ def publish_reel(video_url, caption, share_to_feed=True, wait_seconds=600):
     media_id = _call("POST", f"{uid}/media_publish", creation_id=container)["id"]
     permalink = _call("GET", media_id, fields="permalink,timestamp")
     return {"container": container, "media_id": media_id, **permalink}
+
+# ---- step-wise functions used by the daily publisher (so a retry can resume instead of posting twice) ----
+def create_container(video_url, caption, share_to_feed=True):
+    return _call("POST", f"{os.environ['IG_USER_ID']}/media", media_type="REELS", video_url=video_url, caption=caption, share_to_feed=str(share_to_feed).lower())["id"]
+def container_status(container_id): return _call("GET", container_id, fields="status_code")["status_code"]
+def publish_container(container_id): return _call("POST", f"{os.environ['IG_USER_ID']}/media_publish", creation_id=container_id)["id"]
+def recent_media(limit=10): return _call("GET", f"{os.environ['IG_USER_ID']}/media", fields="id,caption,timestamp,permalink,media_product_type", limit=limit).get("data", [])
+def media_info(media_id): return _call("GET", media_id, fields="id,permalink,timestamp,media_product_type")

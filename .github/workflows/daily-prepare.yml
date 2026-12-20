@@ -1,0 +1,39 @@
+name: Daily Prepare
+# Builds tomorrow-style episode ahead of time: voices (open svara model on the runner), animation, QC. Never publishes.
+# Scheduled run is OFF until the repository variable DAILY_ENABLED is set to "true" (Settings > Secrets and variables > Actions > Variables).
+on:
+  schedule:
+    - cron: "30 10 * * *"      # 10:30 UTC = 4:00 PM IST, two hours before publish time
+  workflow_dispatch:
+    inputs:
+      dry_run: {description: "Dry run (build + QC + host video, change no history, publish nothing)", default: "true"}
+permissions:
+  contents: write
+  issues: write
+concurrency: daily-reel
+jobs:
+  prepare:
+    if: github.event_name == 'workflow_dispatch' || vars.DAILY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg libcairo2-dev pkg-config fonts-dejavu-core libsndfile1
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
+      - run: pip install pycairo numpy scipy soundfile librosa "optimum[openvino]" transformers snac
+      - name: Prepare episode
+        run: python -m pipeline.daily prepare ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.dry_run != 'false') && '--dry-run' || '' }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prepare-logs
+          path: |
+            out/*/qc.json
+            out/*/voice_log.json
+            logs
+          if-no-files-found: ignore

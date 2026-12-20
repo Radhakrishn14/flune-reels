@@ -1,0 +1,28 @@
+name: Daily Publish
+# Publishes today's already-prepared and QC-passed Reel at 6:00 PM IST (12:30 UTC). Safe to retry: never posts twice. Builds nothing.
+# Scheduled runs are OFF until the repository variable DAILY_ENABLED is "true". Manual runs need confirm=yes.
+on:
+  schedule:
+    - cron: "30 12 * * *"      # 12:30 UTC = 6:00 PM IST
+    - cron: "15 13 * * *"      # safety re-run if GitHub dropped or delayed the first; harmless because publishing is idempotent
+  workflow_dispatch:
+    inputs:
+      confirm: {description: "Type yes to publish today's prepared episode now", default: "no"}
+permissions:
+  contents: write
+concurrency: daily-reel
+jobs:
+  publish:
+    if: (github.event_name == 'workflow_dispatch' && github.event.inputs.confirm == 'yes') || (github.event_name == 'schedule' && vars.DAILY_ENABLED == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python -m pipeline.daily publish
