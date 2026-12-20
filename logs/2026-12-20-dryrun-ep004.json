@@ -1,6 +1,6 @@
 {
  "story": "ep004",
- "video_url": "https://raw.githubusercontent.com/Radhakrishn14/flune-reels/e7d677ea70fcdd7e532657cc3cf771f6a6b86b20/dryrun-2026-12-20-ep004.mp4",
+ "video_url": "https://raw.githubusercontent.com/Radhakrishn14/flune-reels/fb294631a6508cb54e31f536270c6754def3c6e1/dryrun-2026-12-20-ep004.mp4",
  "qc": {
   "video_1080x1920": {
    "ok": true,
@@ -20,11 +20,11 @@
   },
   "duration_30_60": {
    "ok": true,
-   "value": 42.55
+   "value": 45.31
   },
   "size_under_100MB": {
    "ok": true,
-   "value": 22355489
+   "value": 23648157
   },
   "decodes_cleanly": {
    "ok": true,
@@ -36,7 +36,7 @@
   },
   "true_peak_<=-1": {
    "ok": true,
-   "value": -1.4
+   "value": -1.5
   },
   "no_silence_>=1.5s": {
    "ok": true,
@@ -56,11 +56,11 @@
   },
   "lipsync_corr_>=0.6": {
    "ok": true,
-   "value": 0.891
+   "value": 0.894
   },
   "music_under_dialogue_>=9LU": {
    "ok": true,
-   "value": 13.5
+   "value": 13.2
   },
   "no_clipped_samples": {
    "ok": true,
