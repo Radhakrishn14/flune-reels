@@ -1,14 +1,43 @@
-"""Official Instagram Graph API publishing. Secrets come only from environment variables IG_USER_ID and IG_ACCESS_TOKEN."""
-import json, os, time, urllib.parse, urllib.request
-API = "https://graph.facebook.com/v21.0"
+"""Official Instagram Graph API publishing (Instagram API with Facebook Login / System User token, host graph.facebook.com).
+Secrets come only from env IG_USER_ID and IG_ACCESS_TOKEN. The token is sent in an Authorization header (never in a URL or log line) and is scrubbed from every error message."""
+import json, os, time, urllib.error, urllib.parse, urllib.request
+HOST = "https://graph.facebook.com"
+VERSIONS = ["v25.0", "v24.0", "v23.0", "v22.0", "v21.0"]     # newest first; the first one the Graph API accepts is used (override with env IG_GRAPH_VERSION)
+_ver = None
 
-def _call(method, path, **params):
-    params["access_token"] = os.environ["IG_ACCESS_TOKEN"]
-    data = urllib.parse.urlencode(params).encode()
-    url = f"{API}/{path}"
-    req = urllib.request.Request(url, data=data) if method == "POST" else urllib.request.Request(url + "?" + data.decode())
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.loads(r.read())
+class GraphError(RuntimeError): pass
+
+def _scrub(t):
+    for k in ("IG_ACCESS_TOKEN",):
+        v = os.environ.get(k)
+        if v: t = t.replace(v, "***")
+    return t
+
+def _raw(method, version, path, **params):
+    data = urllib.parse.urlencode(params).encode(); url = f"{HOST}/{version}/{path}"; hdr = {"Authorization": "Bearer " + os.environ["IG_ACCESS_TOKEN"]}
+    req = urllib.request.Request(url, data=data, headers=hdr) if method == "POST" else urllib.request.Request(url + ("?" + data.decode() if params else ""), headers=hdr)
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r: return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        body = e.read().decode("utf-8", "replace")
+        try: er = json.loads(body).get("error", {}); msg = f"Graph API error {er.get('code')}/{er.get('error_subcode')}: {er.get('message')}"
+        except Exception: msg = f"HTTP {e.code}: {body[:200]}"
+        raise GraphError(_scrub(msg)) from None
+    except urllib.error.URLError as e: raise GraphError(_scrub(f"network error: {e.reason}")) from None
+
+def version():
+    global _ver
+    if _ver: return _ver
+    if os.environ.get("IG_GRAPH_VERSION"): _ver = os.environ["IG_GRAPH_VERSION"]; return _ver
+    last = None
+    for v in VERSIONS:
+        try: _raw("GET", v, os.environ["IG_USER_ID"], fields="id"); _ver = v; return v
+        except GraphError as e:
+            last = e
+            if not any(k in str(e).lower() for k in ("version", "unsupported", "path components", "2635")): raise      # real auth/ID problem: report it, don't mask it by trying other versions
+    raise last
+
+def _call(method, path, **params): return _raw(method, version(), path, **params)
 
 def publish_reel(video_url, caption, share_to_feed=True, wait_seconds=600):
     uid = os.environ["IG_USER_ID"]

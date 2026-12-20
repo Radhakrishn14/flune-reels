@@ -1,0 +1,22 @@
+name: Preflight
+# Manual, read-only. Checks secrets, Instagram authentication, publishing permission and queue. Publishes nothing, creates no media container.
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python -m pipeline.preflight
+      - name: Save report
+        if: always()
+        run: |
+          git config user.name "flune-bot"; git config user.email "bot@users.noreply.github.com"
+          git add logs/preflight.json; git diff --cached --quiet || (git commit -m "Preflight report" && git pull --rebase -q origin main && git push -q origin HEAD:main)

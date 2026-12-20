@@ -34,5 +34,17 @@ class T(unittest.TestCase):
     def test_missing_secrets_refused(self):
         os.environ.pop("IG_ACCESS_TOKEN"); api = FakeAPI(); self.assertEqual(daily.publish_today(api), 1); self.assertEqual(api.calls, [])
     def test_queue_skips_used_and_duplicate_topics(self):
-        d = {"episodes": [{"id": "ep003", "topic": "x", "title": "x", "status": "published"}]}; f, s = daily.next_story(d); self.assertEqual(s["id"], "ep004")
+        import glob as g
+        self.assertIsNone(daily.next_story({"episodes": []})[1], "unapproved stories must never be picked")
+        orig = daily.problems; ap = lambda s: orig(s)
+        import pipeline.daily as dm; real = dm.json.loads
+        def approve(txt, *a, **k): o = real(txt, *a, **k); o["approved"] = True if isinstance(o, dict) and o.get("id", "").startswith("ep00") else o.get("approved") if isinstance(o, dict) else o; return o
+        dm.json.loads = approve
+        try:
+            d = {"episodes": [{"id": "ep003", "topic": "x", "title": "x", "status": "published"}]}; f, s = daily.next_story(d); self.assertEqual(s["id"], "ep004")
+        finally: dm.json.loads = real
+    def test_same_video_hash_is_refused(self):
+        self.data["episodes"].append({"id": "old", "topic": "other", "title": "o", "status": "published", "video_sha256": self.sha}); api = FakeAPI(); self.assertEqual(daily.publish_today(api), 1); self.assertNotIn("create", api.calls)
+    def test_episode_one_hash_is_on_never_list(self):
+        self.assertTrue(daily.blocked_hash("8db0dfdfe3634b4a5c2aff0401d697e5e2491122539b2fdeced6f81304c09816", {"episodes": []}))
 if __name__ == "__main__": unittest.main()

@@ -41,6 +41,12 @@ def host_video(path, name):
     sh(["git", "add", "-A"], d); sh(["git", "commit", "-q", "-m", f"video {name}"], d); sh(["git", "push", "-q", "origin", "media"], d, secret=tok)
     return f"https://raw.githubusercontent.com/{repo}/{sh(['git', 'rev-parse', 'HEAD'], d)}/{name}"
 
+CFG = json.loads((ROOT / "config.json").read_text())
+def blocked_hash(sha, data, own_id=None):
+    """True if this exact video was already published (including Episode 01 and 02) or is on the never-republish list."""
+    seen = set(CFG.get("never_republish", {}).get("video_sha256", [])) | {e.get("video_sha256") for e in data["episodes"] if e["status"] == "published" and e["id"] != own_id}
+    return sha in seen
+
 def sha256(path):
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -72,7 +78,9 @@ def prepare(dry=False):
     if r.returncode or not qc.get("passed"):
         write_log(f"{d}-prepare", {"status": "failed", "story": story["id"], "returncode": r.returncode, "qc_failed": qc.get("failed")}); git_commit_push(f"prepare {d}: {story['id']} failed, nothing will be published")
         log("episode failed generation or QC; it will NOT be published"); return 1
-    video = f"{out}/episode.mp4"; name = ("dryrun-" if dry else "") + f"{d}-{story['id']}.mp4"; url = host_video(video, name)
+    video = f"{out}/episode.mp4"
+    if blocked_hash(sha256(video), data): log("this exact video was already published; refusing"); return 1
+    name = ("dryrun-" if dry else "") + f"{d}-{story['id']}.mp4"; url = host_video(video, name)
     caption = story["caption"] + "\n\n" + " ".join(story["hashtags"])
     if dry: log(f"DRY RUN OK: {story['id']} built and passed QC. video: {url}"); write_log(f"{d}-dryrun", {"story": story["id"], "video_url": url, "qc": qc}); git_commit_push(f"dry run {story['id']}"); return 0
     history.record(story, data, "ready", publish_date=d, video_url=url, video_sha256=sha256(video), caption=caption, prepared_at=dt.datetime.now(dt.timezone.utc).isoformat()); history.save(data)
@@ -85,6 +93,7 @@ def publish_today(api=publish, now=None):
     if not ep: log("no ready episode for today (generation/QC did not succeed). Publishing nothing."); return 0
     if not (os.environ.get("IG_USER_ID") and os.environ.get("IG_ACCESS_TOKEN")): log("ERROR: IG_USER_ID / IG_ACCESS_TOKEN secrets are not set"); return 1
     def save(**kw): ep.update(kw); history.save(data); git_commit_push(f"publish {d}: {ep['id']} {ep['status']}")
+    if any(o["id"] != ep["id"] and o["status"] == "published" and o.get("topic") == ep.get("topic") for o in data["episodes"]): log("ERROR: same topic already published; refusing"); return 1
     first = ep["caption"].split("\n")[0]
     for m in api.recent_media(10):                                  # a previous attempt may have succeeded before it could record itself
         if (m.get("caption") or "").split("\n")[0] == first and m.get("media_product_type") == "REELS":
@@ -96,6 +105,7 @@ def publish_today(api=publish, now=None):
     if not cid:
         v = Path(tempfile.mkdtemp()) / "v.mp4"; urllib.request.urlretrieve(ep["video_url"], v)       # refuse to publish a file that changed or is not reachable
         if sha256(v) != ep["video_sha256"]: log("ERROR: hosted video does not match the QC-checked file"); return 1
+        if blocked_hash(ep["video_sha256"], data, ep["id"]): log("ERROR: this exact video was already published; refusing"); return 1
         cid = api.create_container(ep["video_url"], ep["caption"], True); save(status="publishing", container_id=cid)
     t0 = time.time()
     while True:

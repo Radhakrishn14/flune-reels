@@ -6,6 +6,25 @@
   "render_start_utc": "12:00",
   "max_hashtags": 5,
   "share_to_feed": true,
-  "video": {"width": 1080, "height": 1920, "fps": 30, "min_seconds": 30, "max_seconds": 45},
-  "characters": {"bunny": "The Student", "teja": "The Tech Expert Friend"}
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "min_seconds": 30,
+    "max_seconds": 45
+  },
+  "characters": {
+    "bunny": "The Student",
+    "teja": "The Tech Expert Friend"
+  },
+  "never_republish": {
+    "permalinks": [
+      "https://www.instagram.com/reel/DhFkCvFtYG6/",
+      "https://www.instagram.com/reel/DhIw3xcqFAO/"
+    ],
+    "video_sha256": [
+      "8db0dfdfe3634b4a5c2aff0401d697e5e2491122539b2fdeced6f81304c09816",
+      "5d94e35ac3ffb072feb06ceac3c7dddc697b9f3ef3902ff0a6362f75db706aaf"
+    ]
+  }
 }
