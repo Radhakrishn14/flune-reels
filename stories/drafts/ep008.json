@@ -1,0 +1,74 @@
+{
+  "id": "ep008",
+  "date": "2026-12-25",
+  "topic": "Pause distracting apps with Digital Wellbeing Focus mode",
+  "title": "Bunny's exam and the reels trap",
+  "approved": false,
+  "facts_verified": true,
+  "sources": [
+    {
+      "url": "https://support.google.com/android/answer/9346420?hl=en",
+      "checked_on": "2026-12-23",
+      "claim": "Settings > Digital Wellbeing > Focus mode: choose apps to pause; when on you can't use them and get no notifications; Turn on now / Set a schedule / Take a break. Steps vary by device."
+    }
+  ],
+  "caption": "Repu exam, kaani Reels aapaleka potunnava? 😅📚\nBunny ki Teja cheppadu: Digital Wellbeing lo Focus mode on chesthe select chesina apps pause avutayi, notifications kuda raavu.\nSchedule pettukovachu, kavalante Take a break kuda undi ✅\nMee biggest distraction app edi? Comment cheyandi 👇\nIlaanti useful tricks kosam FLUNE DEALS ni follow avvandi! 🔥",
+  "hashtags": [
+    "#FluneDeals",
+    "#TeluguTech",
+    "#FocusMode",
+    "#StudentTips",
+    "#Tenglish"
+  ],
+  "phone": {
+    "header": "Digital Wellbeing",
+    "intro": "Exam tomorrow",
+    "main": "Focus mode",
+    "sub": "Distracting apps paused",
+    "pill": "Turn on now",
+    "result_title": "Focus mode",
+    "steps": [
+      "Digital Wellbeing",
+      "Focus mode",
+      "Turn on now"
+    ],
+    "stamp": "NO DISTRACTIONS"
+  },
+  "lines": [
+    {
+      "speaker": "bunny",
+      "tenglish": "Arey Teja! Repu exam, kaani Reels chustu time ayipothundi!",
+      "telugu": "అరేయ్ తేజా! రేపు ఎగ్జామ్, కానీ రీల్స్ చూస్తూ టైమ్ అయిపోతోంది!"
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "Settings lo Digital Wellbeing open chesi, Focus mode ki vellu.",
+      "telugu": "సెట్టింగ్స్ లో డిజిటల్ వెల్బీయింగ్ ఓపెన్ చేసి, ఫోకస్ మోడ్ కి వెళ్ళు."
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "Distracting apps select chesi, Turn on now nokku.",
+      "telugu": "డిస్ట్రాక్టింగ్ యాప్స్ సెలెక్ట్ చేసి, టర్న్ ఆన్ నౌ నొక్కు."
+    },
+    {
+      "speaker": "bunny",
+      "tenglish": "Arey wow! Aa apps open avvatledhu!",
+      "telugu": "అరే వావ్! ఆ యాప్స్ ఓపెన్ అవ్వట్లేదు!"
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "Select chesina apps pause avutayi, vaati notifications kuda raavu. Schedule kuda pettukovachu.",
+      "telugu": "సెలెక్ట్ చేసిన యాప్స్ పాజ్ అవుతాయి, వాటి నోటిఫికేషన్స్ కూడా రావు. షెడ్యూల్ కూడా పెట్టుకోవచ్చు."
+    },
+    {
+      "speaker": "bunny",
+      "tenglish": "Mari konchem break kaavalante?",
+      "telugu": "మరి కొంచెం బ్రేక్ కావాలంటే?"
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "Take a break nokki, time limit select chesuko. Ilaanti tricks kosam FLUNE DEALS ni follow avvu!",
+      "telugu": "టేక్ ఏ బ్రేక్ నొక్కి, టైమ్ లిమిట్ సెలెక్ట్ చేసుకో. ఇలాంటి ట్రిక్స్ కోసం ఫ్లూన్ డీల్స్ ని ఫాలో అవ్వు!"
+    }
+  ]
+}

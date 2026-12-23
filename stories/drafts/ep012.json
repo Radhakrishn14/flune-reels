@@ -1,0 +1,74 @@
+{
+  "id": "ep012",
+  "date": "2026-12-29",
+  "topic": "Show on-device captions for videos with Android Live Caption",
+  "title": "Bunny and the silent video",
+  "approved": false,
+  "facts_verified": true,
+  "sources": [
+    {
+      "url": "https://support.google.com/accessibility/android/answer/9350862?hl=en",
+      "checked_on": "2026-12-23",
+      "claim": "Live Caption: volume button > More > Live Caption > Done (or Settings > Accessibility). Captions videos, podcasts, calls, audio messages; not music. Processed on device, no internet (first use needs Wi-Fi to download language pack). Languages listed: English, French, German, Italian, Japanese, Hindi, Spanish and more by device; Telugu is not listed. Not on every phone."
+    }
+  ],
+  "caption": "Library lo video chudali, kaani sound pettalekapothunnava? 🤫🎧\nBunny ki Teja cheppadu: Volume button nokki More lo Live Caption on chesthe videos ki captions vasthayi. Internet avasaram ledu (first time Wi-Fi tho language pack download).\nOfficial language list lo Telugu ledu, English, Hindi untayi. Phone ni batti maaruthundi ✅\nMee phone lo Live Caption undaa? Comment cheyandi 👇\nIlaanti useful tricks kosam FLUNE DEALS ni follow avvandi! 🔥",
+  "hashtags": [
+    "#FluneDeals",
+    "#TeluguTech",
+    "#LiveCaption",
+    "#AndroidTips",
+    "#Tenglish"
+  ],
+  "phone": {
+    "header": "Live Caption",
+    "intro": "Video, no sound",
+    "main": "Live Caption",
+    "sub": "Captions on screen",
+    "pill": "On",
+    "result_title": "Live Caption",
+    "steps": [
+      "Press volume button",
+      "More > Live Caption",
+      "Tap Done"
+    ],
+    "stamp": "CAPTIONS ON-DEVICE"
+  },
+  "lines": [
+    {
+      "speaker": "bunny",
+      "tenglish": "Arey Teja! Library lo video chudali, kaani sound pettalenu, em cheppado artham kaavatledu!",
+      "telugu": "అరేయ్ తేజా! లైబ్రరీ లో వీడియో చూడాలి, కానీ సౌండ్ పెట్టలేను, ఏం చెప్పాడో అర్థం కావట్లేదు!"
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "Volume button nokki, More nokki, Live Caption on chey.",
+      "telugu": "వాల్యూమ్ బటన్ నొక్కి, మోర్ నొక్కి, లైవ్ క్యాప్షన్ ఆన్ చేయి."
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "Ippudu video play chey, captions screen meeda vasthayi.",
+      "telugu": "ఇప్పుడు వీడియో ప్లే చేయి, క్యాప్షన్స్ స్క్రీన్ మీద వస్తాయి."
+    },
+    {
+      "speaker": "bunny",
+      "tenglish": "Arey wow! Matalu text ga vasthunnayi!",
+      "telugu": "అరే వావ్! మాటలు టెక్స్ట్ గా వస్తున్నాయి!"
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "Phone lone process avutundi, internet avasaram ledu. First time Wi-Fi tho language pack kavali.",
+      "telugu": "ఫోన్ లోనే ప్రాసెస్ అవుతుంది, ఇంటర్నెట్ అవసరం లేదు. ఫస్ట్ టైమ్ వైఫై తో లాంగ్వేజ్ ప్యాక్ కావాలి."
+    },
+    {
+      "speaker": "bunny",
+      "tenglish": "Mari Telugu video ki pani chesthunda?",
+      "telugu": "మరి తెలుగు వీడియో కి పని చేస్తుందా?"
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "Telugu list lo ledu, English, Hindi untayi. Ilaanti tricks kosam FLUNE DEALS ni follow avvu!",
+      "telugu": "తెలుగు లిస్ట్ లో లేదు, ఇంగ్లీష్, హిందీ ఉంటాయి. ఇలాంటి ట్రిక్స్ కోసం ఫ్లూన్ డీల్స్ ని ఫాలో అవ్వు!"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "ep009",
+  "date": "2026-12-26",
+  "topic": "Lend your phone safely with Android app pinning",
+  "title": "Bunny and the nosy friend",
+  "approved": false,
+  "facts_verified": true,
+  "sources": [
+    {
+      "url": "https://support.google.com/android/answer/9455138?hl=en",
+      "checked_on": "2026-12-23",
+      "claim": "Settings > Security (& location) > Advanced > App pinning, turn on. Then Overview, tap app icon, Pin. Friend can use only that app. Unpinning asks for PIN/pattern/password when app pinning requires it. Steps vary by device."
+    }
+  ],
+  "caption": "Friend phone adigithe gallery chustaado ani bhayama? 😬📱\nBunny ki Teja cheppadu: App pinning on chesi oka app pin chesthe, friend aa app matrame vadagaladu.\nUnpin ki PIN, pattern leda password adugutundi. Steps phone ni batti konchem maaruthayi ✅\nMee friends ki phone istara? Comment cheyandi 👇\nIlaanti useful tricks kosam FLUNE DEALS ni follow avvandi! 🔥",
+  "hashtags": [
+    "#FluneDeals",
+    "#TeluguTech",
+    "#AppPinning",
+    "#AndroidTips",
+    "#Tenglish"
+  ],
+  "phone": {
+    "header": "Settings",
+    "intro": "Friend needs a call",
+    "main": "Phone app",
+    "sub": "Pinned",
+    "pill": "Pin",
+    "result_title": "App pinning",
+    "steps": [
+      "Security > App pinning",
+      "Turn it on",
+      "Overview > app icon > Pin"
+    ],
+    "stamp": "ONE APP ONLY"
+  },
+  "lines": [
+    {
+      "speaker": "bunny",
+      "tenglish": "Arey Teja! Friend phone adigadu, kaani naa gallery chustaadani bhayam ga undi!",
+      "telugu": "అరేయ్ తేజా! ఫ్రెండ్ ఫోన్ అడిగాడు, కానీ నా గ్యాలరీ చూస్తాడని భయంగా ఉంది!"
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "Settings lo Security lo, App pinning on chesuko.",
+      "telugu": "సెట్టింగ్స్ లో సెక్యూరిటీ లో, యాప్ పిన్నింగ్ ఆన్ చేసుకో."
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "Tarvata aa app screen pin chesi, Pin nokku.",
+      "telugu": "తర్వాత ఆ యాప్ స్క్రీన్ పిన్ చేసి, పిన్ నొక్కు."
+    },
+    {
+      "speaker": "bunny",
+      "tenglish": "Arey wow! Ippudu friend ee okka app matrame vadagaladu!",
+      "telugu": "అరే వావ్! ఇప్పుడు ఫ్రెండ్ ఈ ఒక్క యాప్ మాత్రమే వాడగలడు!"
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "Pin chesaaka friend aa app matrame vadagaladu. Steps nee phone ni batti konchem maaruthayi.",
+      "telugu": "పిన్ చేశాక ఫ్రెండ్ ఆ యాప్ మాత్రమే వాడగలడు. స్టెప్స్ నీ ఫోన్ ని బట్టి కొంచెం మారుతాయి."
+    },
+    {
+      "speaker": "bunny",
+      "tenglish": "Mari friend unpin chesthe?",
+      "telugu": "మరి ఫ్రెండ్ అన్ పిన్ చేస్తే?"
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "Unpin ki nee PIN, pattern leda password adugutundi. Ilaanti tricks kosam FLUNE DEALS ni follow avvu!",
+      "telugu": "అన్ పిన్ కి నీ పిన్, ప్యాటర్న్ లేదా పాస్వర్డ్ అడుగుతుంది. ఇలాంటి ట్రిక్స్ కోసం ఫ్లూన్ డీల్స్ ని ఫాలో అవ్వు!"
+    }
+  ]
+}

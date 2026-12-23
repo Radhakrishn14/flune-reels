@@ -1,0 +1,74 @@
+{
+  "id": "ep007",
+  "date": "2026-12-24",
+  "topic": "Find a lost Android phone and ring it at full volume even on silent with Find Hub",
+  "title": "Bunny's lost silent phone",
+  "approved": false,
+  "facts_verified": true,
+  "sources": [
+    {
+      "url": "https://www.android.com/articles/what-is-find-hub-and-how-to-use-it/",
+      "checked_on": "2026-12-23",
+      "claim": "Find Hub (another Android phone or android.com/find): sign in, tap the device, Play sound rings it at full volume for five minutes even on silent. Needs Google account sign-in, Location on, Find Hub on, and a PIN/pattern/password on the device."
+    }
+  ],
+  "caption": "Phone silent lo pettesi marchipoyava? 😱📱\nBunny phone ekkado undo teliyaka tension paddadu. Teja: inko phone lo Find Hub open chesi Play sound nokku, silent lo kooda full volume lo 5 minutes mogutundi.\nLocation on, Find Hub on, screen lock undali ✅\nMee phone ni ela vetukutaaro comment cheyandi 👇\nIlaanti useful tricks kosam FLUNE DEALS ni follow avvandi! 🔥",
+  "hashtags": [
+    "#FluneDeals",
+    "#TeluguTech",
+    "#FindHub",
+    "#AndroidTips",
+    "#Tenglish"
+  ],
+  "phone": {
+    "header": "Find Hub",
+    "intro": "Phone lost",
+    "main": "My phone",
+    "sub": "Last seen nearby",
+    "pill": "Play sound",
+    "result_title": "Ringing",
+    "steps": [
+      "Open Find Hub",
+      "Tap your device",
+      "Play sound"
+    ],
+    "stamp": "RINGS ON SILENT"
+  },
+  "lines": [
+    {
+      "speaker": "bunny",
+      "tenglish": "Arey Teja! Phone silent lo pettanu, ippudu ekkado dorakadam ledu!",
+      "telugu": "అరేయ్ తేజా! ఫోన్ సైలెంట్ లో పెట్టాను, ఇప్పుడు ఎక్కడా దొరకడం లేదు!"
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "Inko phone lo Find Hub app open chesi, nee Google account tho sign in avvu.",
+      "telugu": "ఇంకో ఫోన్ లో ఫైండ్ హబ్ యాప్ ఓపెన్ చేసి, నీ గూగుల్ అకౌంట్ తో సైన్ ఇన్ అవ్వు."
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "Nee phone select chesi, Play sound nokku.",
+      "telugu": "నీ ఫోన్ సెలెక్ట్ చేసి, ప్లే సౌండ్ నొక్కు."
+    },
+    {
+      "speaker": "bunny",
+      "tenglish": "Arey wow! Silent lo kooda full volume lo mogutondi!",
+      "telugu": "అరే వావ్! సైలెంట్ లో కూడా ఫుల్ వాల్యూమ్ లో మోగుతోంది!"
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "Idi five minutes full volume lo mogutundi. Location on, Find Hub on, screen lock kuda undali.",
+      "telugu": "ఇది ఫైవ్ మినిట్స్ ఫుల్ వాల్యూమ్ లో మోగుతుంది. లొకేషన్ ఆన్, ఫైండ్ హబ్ ఆన్, స్క్రీన్ లాక్ కూడా ఉండాలి."
+    },
+    {
+      "speaker": "bunny",
+      "tenglish": "Mari Location off lo unte?",
+      "telugu": "మరి లొకేషన్ ఆఫ్ లో ఉంటే?"
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "Appudu kashtam, Location on ga pettuko. Ilaanti tricks kosam FLUNE DEALS ni follow avvu!",
+      "telugu": "అప్పుడు కష్టం, లొకేషన్ ఆన్ గా పెట్టుకో. ఇలాంటి ట్రిక్స్ కోసం ఫ్లూన్ డీల్స్ ని ఫాలో అవ్వు!"
+    }
+  ]
+}

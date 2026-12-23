@@ -1,0 +1,74 @@
+{
+  "id": "ep010",
+  "date": "2026-12-27",
+  "topic": "Send files to a nearby Android phone with Quick Share, no internet needed",
+  "title": "Bunny's slow net and the notes file",
+  "approved": false,
+  "facts_verified": true,
+  "sources": [
+    {
+      "url": "https://support.google.com/android/answer/9286773?hl=en",
+      "checked_on": "2026-12-23",
+      "claim": "Quick Share: Share > Quick Share, pick the receiver (screen unlocked, Receive mode). Nearby Android-to-Android sharing doesn't need internet, but Bluetooth must be on for both. Visibility: Your devices / Contacts / Everyone for 10 minutes."
+    }
+  ],
+  "caption": "Net ledu, kaani friend ki file ippude kavala? 📶😵\nBunny ki Teja cheppadu: Share lo Quick Share nokku, friend phone select chey. Nearby Android to Android ki internet avasaram ledu, kaani rendu phones lo Bluetooth on undali ✅\nVisibility ni Contacts ki pettuko.\nMeeru ela files pamputaaru? Comment cheyandi 👇\nIlaanti useful tricks kosam FLUNE DEALS ni follow avvandi! 🔥",
+  "hashtags": [
+    "#FluneDeals",
+    "#TeluguTech",
+    "#QuickShare",
+    "#StudentTips",
+    "#Tenglish"
+  ],
+  "phone": {
+    "header": "Quick Share",
+    "intro": "Send to friend",
+    "main": "notes.pdf",
+    "sub": "Nearby device",
+    "pill": "Send",
+    "result_title": "Quick Share",
+    "steps": [
+      "Share > Quick Share",
+      "Friend: Receive mode",
+      "Tap friend's phone"
+    ],
+    "stamp": "NO INTERNET NEEDED"
+  },
+  "lines": [
+    {
+      "speaker": "bunny",
+      "tenglish": "Arey Teja! Net slow ga undi, friend ki notes file ippude pampali!",
+      "telugu": "అరేయ్ తేజా! నెట్ స్లో గా ఉంది, ఫ్రెండ్ కి నోట్స్ ఫైల్ ఇప్పుడే పంపాలి!"
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "File open chesi Share nokki, Quick Share select chesuko.",
+      "telugu": "ఫైల్ ఓపెన్ చేసి షేర్ నొక్కి, క్విక్ షేర్ సెలెక్ట్ చేసుకో."
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "Friend phone unlock ayyi, Receive mode lo undali. Aa phone select chey.",
+      "telugu": "ఫ్రెండ్ ఫోన్ అన్ లాక్ అయ్యి, రిసీవ్ మోడ్ లో ఉండాలి. ఆ ఫోన్ సెలెక్ట్ చేయి."
+    },
+    {
+      "speaker": "bunny",
+      "tenglish": "Arey wow! Internet lekunda file velthundi!",
+      "telugu": "అరే వావ్! ఇంటర్నెట్ లేకుండా ఫైల్ వెళ్తోంది!"
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "Nearby Android nunchi Android ki internet avasaram ledu, kaani rendu phones lo Bluetooth on undali.",
+      "telugu": "నియర్ బై ఆండ్రాయిడ్ నుంచి ఆండ్రాయిడ్ కి ఇంటర్నెట్ అవసరం లేదు, కానీ రెండు ఫోన్స్ లో బ్లూటూత్ ఆన్ ఉండాలి."
+    },
+    {
+      "speaker": "bunny",
+      "tenglish": "Mari evarina random ga files pampithe?",
+      "telugu": "మరి ఎవరైనా రాండమ్ గా ఫైల్స్ పంపితే?"
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "Visibility ni Contacts ki pettuko. Ilaanti tricks kosam FLUNE DEALS ni follow avvu!",
+      "telugu": "విజిబిలిటీ ని కాంటాక్ట్స్ కి పెట్టుకో. ఇలాంటి ట్రిక్స్ కోసం ఫ్లూన్ డీల్స్ ని ఫాలో అవ్వు!"
+    }
+  ]
+}

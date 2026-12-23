@@ -1,0 +1,74 @@
+{
+  "id": "ep011",
+  "date": "2026-12-28",
+  "topic": "Copy text from a photo of a book page with Google Lens Select text",
+  "title": "Bunny's long paragraph",
+  "approved": false,
+  "facts_verified": true,
+  "sources": [
+    {
+      "url": "https://support.google.com/websearch/answer/14516623?hl=en",
+      "checked_on": "2026-12-23",
+      "claim": "Google app > Lens > Search > take photo with shutter > tap the text > Select text > Copy / Listen / Translate / Search. Homework option helps with math, science, word, geometry and diagram problems."
+    }
+  ],
+  "caption": "Book lo paragraph antha type cheyyala? 😩📖\nBunny ki Teja cheppadu: Google app lo Lens open chesi photo teesi, Select text, Copy nokku. Text ready!\nListen, Translate, Search options kuda untayi. Answers ni nuvve check chesuko ✅\nMee notes ni ela type chestaaru? Comment cheyandi 👇\nIlaanti useful tricks kosam FLUNE DEALS ni follow avvandi! 🔥",
+  "hashtags": [
+    "#FluneDeals",
+    "#TeluguTech",
+    "#GoogleLens",
+    "#StudentTips",
+    "#Tenglish"
+  ],
+  "phone": {
+    "header": "Google Lens",
+    "intro": "Book page",
+    "main": "Select text",
+    "sub": "Copy, Listen, Translate",
+    "pill": "Copy",
+    "result_title": "Select text",
+    "steps": [
+      "Google app > Lens",
+      "Tap the shutter",
+      "Select text > Copy"
+    ],
+    "stamp": "PHOTO TO TEXT"
+  },
+  "lines": [
+    {
+      "speaker": "bunny",
+      "tenglish": "Arey Teja! Book lo ee paragraph type chesi notes lo pettali, chala time pattatundi!",
+      "telugu": "అరేయ్ తేజా! బుక్ లో ఈ పేరాగ్రాఫ్ టైప్ చేసి నోట్స్ లో పెట్టాలి, చాలా టైమ్ పడుతుంది!"
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "Google app lo Lens open chesi, aa page ki camera pettu, shutter nokku.",
+      "telugu": "గూగుల్ యాప్ లో లెన్స్ ఓపెన్ చేసి, ఆ పేజీ కి కెమెరా పెట్టు, షట్టర్ నొక్కు."
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "Text meeda nokki, Select text nokku, tarvata Copy nokku.",
+      "telugu": "టెక్స్ట్ మీద నొక్కి, సెలెక్ట్ టెక్స్ట్ నొక్కు, తర్వాత కాపీ నొక్కు."
+    },
+    {
+      "speaker": "bunny",
+      "tenglish": "Arey wow! Type cheyakundaane text copy ayipoindi!",
+      "telugu": "అరే వావ్! టైప్ చేయకుండానే టెక్స్ట్ కాపీ అయిపోయింది!"
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "Select text lo Copy, Listen, Translate, Search options untayi. Homework option kuda undi.",
+      "telugu": "సెలెక్ట్ టెక్స్ట్ లో కాపీ, లిజన్, ట్రాన్స్లేట్, సెర్చ్ ఆప్షన్స్ ఉంటాయి. హోమ్ వర్క్ ఆప్షన్ కూడా ఉంది."
+    },
+    {
+      "speaker": "bunny",
+      "tenglish": "Mari answers ni blind ga nammochaa?",
+      "telugu": "మరి ఆన్సర్స్ ని బ్లైండ్ గా నమ్మొచ్చా?"
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "Ledu, nuvve check chesuko. Ilaanti tricks kosam FLUNE DEALS ni follow avvu!",
+      "telugu": "లేదు, నువ్వే చెక్ చేసుకో. ఇలాంటి ట్రిక్స్ కోసం ఫ్లూన్ డీల్స్ ని ఫాలో అవ్వు!"
+    }
+  ]
+}
