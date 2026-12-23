@@ -1,0 +1,81 @@
+{
+ "story": "ep007",
+ "video_url": "https://raw.githubusercontent.com/Radhakrishn14/flune-reels/6aec4d562da7a7b58485933efbff5942b70ef39b/dryrun-2026-12-23-ep007.mp4",
+ "qc": {
+  "video_1080x1920": {
+   "ok": true,
+   "value": "1080x1920"
+  },
+  "fps_30": {
+   "ok": true,
+   "value": 30.0
+  },
+  "h264": {
+   "ok": true,
+   "value": "h264/yuv420p"
+  },
+  "aac_stereo": {
+   "ok": true,
+   "value": "aac/2ch"
+  },
+  "duration_30_60": {
+   "ok": true,
+   "value": 38.08
+  },
+  "size_under_100MB": {
+   "ok": true,
+   "value": 20350983
+  },
+  "decodes_cleanly": {
+   "ok": true,
+   "value": ""
+  },
+  "loudness_-14_pm1.5": {
+   "ok": true,
+   "value": -14.0
+  },
+  "true_peak_<=-1": {
+   "ok": true,
+   "value": -1.5
+  },
+  "no_silence_>=1.5s": {
+   "ok": true,
+   "value": []
+  },
+  "no_black_scenes": {
+   "ok": true,
+   "value": []
+  },
+  "no_frozen_video_2.5s": {
+   "ok": true,
+   "value": []
+  },
+  "subtitles_visible_every_line": {
+   "ok": true,
+   "value": "7/7 lines"
+  },
+  "lipsync_corr_>=0.6": {
+   "ok": true,
+   "value": 0.908
+  },
+  "music_under_dialogue_>=9LU": {
+   "ok": true,
+   "value": 13.3
+  },
+  "no_clipped_samples": {
+   "ok": true,
+   "value": 0
+  },
+  "voices_are_real_tts": {
+   "ok": true,
+   "value": "local open TTS, no placeholder marker"
+  },
+  "each_line_duration_plausible_for_text": {
+   "ok": true,
+   "value": []
+  },
+  "_note": "Automated checks only. Telugu pronunciation/naturalness need a human listen.",
+  "passed": true,
+  "failed": []
+ }
+}
