@@ -71,6 +71,18 @@
       "permalink": "https://www.instagram.com/reel/DhOa2aShsHO/",
       "published_at": "2026-12-21T21:15:28+0000",
       "verified": true
+    },
+    {
+      "id": "ep006",
+      "topic": "Translate text with your phone camera using the Google Translate app",
+      "title": "Bunny's board and the camera translator",
+      "script_hash": "de08acb7ec4deb9a8b4d3759267db5d58157d325e52c9ce2c57ec17d4221b7c2",
+      "status": "ready",
+      "publish_date": "2026-12-23",
+      "video_url": "https://raw.githubusercontent.com/Radhakrishn14/flune-reels/b8626721c37245ebca6aee34952c8e5a177f90e9/2026-12-23-ep006.mp4",
+      "video_sha256": "1ac95ccbab8ae7f84a7f5a13d6d03187513d532d046371a641f671d30bffb533",
+      "caption": "Notice board English lo undi, ardham kaaledha? 📷🌐\nBunny ki Teja cheppadu: Google Translate app lo Camera tho text translate cheyochu.\nLanguages download chesukunte offline lo kuda pani chesthundi, kaani text clear ga undali, important vishayalu double check chesuko ✅\nIlaanti useful tricks kosam FLUNE DEALS ni follow avvandi! 🔥\n\n#FluneDeals #TeluguTech #GoogleTranslate #AndroidTips #Tenglish",
+      "prepared_at": "2026-12-23T10:28:51.623844+00:00"
     }
   ]
 }
