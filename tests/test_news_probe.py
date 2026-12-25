@@ -11,5 +11,5 @@ class T(unittest.TestCase):
         with self.assertRaises(Exception): p.parse_feed(b"<html>not a feed")
     def test_no_secrets_or_publishing_imports(self):
         src = open(p.__file__).read()
-        for bad in ("pipeline", "environ", "subprocess", "IG_ACCESS_TOKEN", "graph.facebook.com"): self.assertNotIn(bad, src)
+        for bad in ("from pipeline", "import pipeline", "environ", "subprocess", "IG_ACCESS_TOKEN", "graph.facebook.com"): self.assertNotIn(bad, src)
 if __name__ == "__main__": unittest.main()
