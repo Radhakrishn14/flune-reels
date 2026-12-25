@@ -125,6 +125,64 @@ def phone(c, T):
         c.save(); c.translate(70, -30); c.rotate(-.04); u = pop(tt_ * 4); c.scale(u, u); w_ = tw(c, PHN["stamp"], 34) + 50; card(c, -w_ / 2, -34, w_, 68, "#3ddc97", 34, True); text(c, PHN["stamp"], 0, 12, 34, "#0b2a1c"); c.restore()
     c.restore()
 
+# ---------- news panel: original animated explainer (never a fake screenshot, headline or document) ----------
+NEWS = STORY.get("news")
+NX, NY, NW, NH = 50, 150, 980, 560
+def wrap(c, s_, size, maxw):
+    rows = [""]
+    for w_ in s_.split():
+        if rows[-1] and tw(c, rows[-1] + " " + w_, size) > maxw: rows.append(w_)
+        else: rows[-1] = (rows[-1] + " " + w_).strip()
+    return rows
+def chip(c, label, x, y, col, fg="#ffffff", size=30):
+    w_ = tw(c, label, size) + 44; card(c, x, y, w_, 54, col, 27, False); text(c, label, x + w_ / 2, y + 38, size, fg); return w_
+def tick(c, x, y, ok, col):
+    c.set_line_width(14); c.set_line_cap(1); c.set_source_rgba(*rgb(col))
+    if ok: c.move_to(x - 26, y); c.line_to(x - 6, y + 22); c.line_to(x + 30, y - 24)
+    else: c.move_to(x - 24, y - 24); c.line_to(x + 24, y + 24); c.move_to(x + 24, y - 24); c.line_to(x - 24, y + 24)
+    c.stroke()
+def phone_icon(c, x, y, w_, h_, sim=None, col="#1b1530"):
+    card(c, x - w_ / 2, y - h_ / 2, w_, h_, col, 26, True); rr(c, x - w_ / 2 + 10, y - h_ / 2 + 14, w_ - 20, h_ - 28, 16); fill(c, "#2a3358", False)
+    if sim is not None:
+        sx_, sy_ = x - 30, y - 34; path(c, [(sx_, sy_), (sx_ + 44, sy_), (sx_ + 60, sy_ + 18), (sx_ + 60, sy_ + 70), (sx_, sy_ + 70)]); c.set_source_rgba(*rgb("#ffc933" if sim else "#5a6180", 1 if sim else .6)); c.fill()
+        c.rectangle(sx_ + 14, sy_ + 28, 32, 24); c.set_source_rgba(*rgb("#b98a00" if sim else "#444a66")); c.fill()
+def news_panel(c, T):
+    if T > TL["total"] - 1.4 or T < START[0]: return
+    sc = NEWS["scenes"]; idx = max([i for i, s_ in enumerate(sc) if START[s_["from"]] - .05 <= T] or [0]); s_ = sc[idx]; t = T - START[s_["from"]]; k = s_["kind"]
+    u = pop(t * 3.4) if idx else pop((T - START[0]) * 3.4); c.save(); c.translate(NX + NW / 2, NY + NH / 2); c.scale(max(u, .001), max(u, .001)); c.translate(-NW / 2, -NH / 2)
+    card(c, 0, 0, NW, NH, "#fff8ea", 46); c.save(); rr(c, 0, 0, NW, NH, 46); c.clip()
+    c.rectangle(0, 0, NW, 16); c.set_source_rgba(*rgb(s_.get("accent", "#ff8a1f"))); c.fill(); c.restore()
+    chip(c, s_["chip"], 34, 36, s_.get("accent", "#ff8a1f")); lab = "Animated illustration"; text(c, lab, NW - 34 - tw(c, lab, 24), 72, 24, "#8a7a66", center=False)
+    if k in ("claim", "official"):
+        y = 112
+        if s_.get("src"): text(c, s_["src"], NW / 2, y + 40, fit(c, s_["src"], 32, NW - 80), "#6b5b4a"); y += 62
+        bs = fit(c, max(s_["big"].split("|"), key=len), 118 if k == "official" else 104, NW - 90)
+        for ln in s_["big"].split("|"): text(c, ln, NW / 2, y + bs * .95, bs, "#1b1530"); y += int(bs * 1.08)
+        for j, ln in enumerate(s_.get("body", [])):
+            v = pop((t - .5 - j * .55) * 3.4)
+            if v > 0:
+                c.save(); c.translate(NW / 2, y + 52 + j * 82); c.scale(max(v, .001), max(v, .001)); card(c, -NW / 2 + 40, -34, NW - 80, 64, "#ffffff", 22, False); text(c, ln, 0, 10, fit(c, ln, 38, NW - 130), "#1b1530"); c.restore()
+    elif k == "check":
+        phone_icon(c, 215, 290, 170, 290, sim=(T * 1.2 % 4) < 2); text(c, "App checks", 215, 462, 32, "#1b1530"); text(c, "automatically", 215, 500, 32, "#1b1530")
+        c.set_line_width(9); c.set_source_rgba(*rgb("#6b5b4a")); c.move_to(325, 290); c.line_to(400, 290); c.stroke(); path(c, [(398, 266), (436, 290), (398, 314)]); c.fill()
+        text(c, s_["q"][0], 700, 150, 36, "#1b1530"); text(c, s_["q"][1], 700, 196, 36, "#1b1530")
+        for j, (lab_, ok, col) in enumerate(s_["answers"]):
+            v = pop((t - .8 - j * .8) * 3.4)
+            if v > 0: c.save(); c.translate(700, 290 + j * 110); c.scale(max(v, .001), max(v, .001)); card(c, -230, -45, 460, 90, "#ffffff", 28, False); tick(c, -185, 0, ok, col); text(c, lab_, 35, 13, 34, col); c.restore()
+    elif k == "steps":
+        for j, (num, lab_, col) in enumerate(s_["rows"]):
+            v = pop((t - .25 - j * .9) * 3.4)
+            if v > 0:
+                c.save(); c.translate(NW / 2, 170 + j * 108); c.scale(max(v, .001), max(v, .001)); card(c, -NW / 2 + 40, -46, NW - 80, 92, "#ffffff", 28, True); ell(c, -NW / 2 + 106, 0, 33, 33, col, False); text(c, str(num), -NW / 2 + 106, 15, 42, "#ffffff"); text(c, lab_, 50, 14, fit(c, lab_, 44, NW - 300), "#1b1530"); c.restore()
+        v = pop((t - 3.2) * 3.4)
+        if v > 0: c.save(); c.translate(NW / 2, 500); c.scale(max(v, .001), max(v, .001)); text(c, s_["note"], 0, 0, fit(c, s_["note"], 30, NW - 80), "#6b5b4a"); c.restore()
+    elif k == "link":
+        phone_icon(c, 230, 290, 160, 270, sim=True); c.save(); c.translate(700, 285); card(c, -200, -125, 400, 235, "#1b1530", 20, True); rr(c, -184, -110, 368, 205, 10); fill(c, "#2a3358", False); card(c, -260, 108, 520, 22, "#8a8fa8", 10, False); c.restore()
+        c.set_line_width(8); c.set_line_cap(1); c.set_source_rgba(*rgb("#3ddc97")); c.set_dash([18, 14], (-T * 40) % 32); c.move_to(320, 300); c.line_to(480, 290); c.stroke(); c.set_dash([])
+        text(c, "Phone with SIM", 230, 455, 32, "#1b1530"); text(c, "Laptop: no SIM needed", 700, 455, 32, "#1b1530")
+    if s_.get("foot") and t > .6: text(c, s_["foot"], NW / 2, NH - 26, fit(c, s_["foot"], 28, NW - 80), "#6b5b4a", a=min(1, (t - .6) * 3))
+    c.restore()
+    c.save(); c.translate(NX, NY + NH + 14); card(c, 0, 0, NW, 58, "#140a22", 29, False, .8); sb = NEWS["source_bar"]; text(c, sb, NW / 2, 40, fit(c, sb, 29, NW - 60), "#ffffff"); c.restore()
 def wow(c, T):
     t = T - EV["wow"]
     if not (-.05 <= t < 1.4): return
@@ -180,7 +238,7 @@ def frame(c, f):
         draw_char(c, who, T, fi, k, x, y, sc, walk)
     c.restore(); sparkles(c, T)
     g = cairo.RadialGradient(540, 940, 560, 540, 960, 1300); g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0, 0, 0, .45); c.set_source(g); c.paint()
-    phone(c, T); wow(c, T); logo_sting(c, T); subtitles(c, T)
+    (news_panel if NEWS else phone)(c, T); wow(c, T); logo_sting(c, T); subtitles(c, T)
     if T < TL["total"] - 1.4: icon(c, 95, 110, 52); text(c, "FLUNE DEALS", 165, 124, 32, "#ffffff", 8, False)
     for b in SHOTS[1:]:                                                      # phoenix-coloured wipe
         d = (T - b) / .2

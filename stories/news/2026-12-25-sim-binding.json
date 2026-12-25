@@ -1,0 +1,265 @@
+{
+  "id": "news-2026-12-25-sim-binding",
+  "date": "2026-12-25",
+  "topic": "India SIM binding rule for messaging apps: new accounts only with SIM binding from 1 January 2027",
+  "title": "SIM binding for WhatsApp-type apps",
+  "approved": false,
+  "facts_verified": true,
+  "kind": "news",
+  "research": {
+    "status": "verified",
+    "checked_at": "2026-12-25T11:50:00Z",
+    "selection": "Official Ministry of Communications release (PIB, 12 Dec 2026) plus two independent reports; conflicting earlier reports of an 'eased' rule (10 Dec) were superseded by the 12 Dec release; no newer change found as of 25 Dec.",
+    "facts": [
+      {
+        "id": "F1",
+        "fact": "Ministry of Communications (PIB, 12 Dec 2026) directed major app-based communication service providers to implement SIM binding by 31 Dec 2026.",
+        "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348812&reg=48&lang=1",
+        "published": "2026-12-12",
+        "type": "official"
+      },
+      {
+        "id": "F2",
+        "fact": "From 1 Jan 2027 providers must create new accounts only with SIM binding.",
+        "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348812&reg=48&lang=1",
+        "published": "2026-12-12",
+        "type": "official",
+        "independent": [
+          "https://www.businesstoday.in/technology/photo/new-whatsapp-accounts-need-the-sim-in-the-phone-from-january-1-2027-the-rules-13-month-journey-573767-2026-12-16",
+          "https://www.medianama.com/2026/12/223-dot-changes-sim-binding-mandate-again-48-hours/"
+        ]
+      },
+      {
+        "id": "F3",
+        "fact": "Accounts existing on 31 Dec 2026 are to be bound in an automated way by checking through the app whether the SIM for the registered number is present; graded, non-intrusive approach with in-app prompts.",
+        "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348812&reg=48&lang=1",
+        "published": "2026-12-12",
+        "type": "official",
+        "independent": [
+          "https://www.businesstoday.in/technology/photo/new-whatsapp-accounts-need-the-sim-in-the-phone-from-january-1-2027-the-rules-13-month-journey-573767-2026-12-16",
+          "https://www.medianama.com/2026/12/223-dot-changes-sim-binding-mandate-again-48-hours/"
+        ]
+      },
+      {
+        "id": "F4",
+        "fact": "If automated binding fails, providers may apply phased restrictions and, after adequate opportunity, log out non-compliant accounts; users can log back in once they meet the requirements. The period is not defined.",
+        "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348812&reg=48&lang=1",
+        "published": "2026-12-12",
+        "type": "official",
+        "independent": [
+          "https://www.businesstoday.in/technology/photo/new-whatsapp-accounts-need-the-sim-in-the-phone-from-january-1-2027-the-rules-13-month-journey-573767-2026-12-16",
+          "https://www.medianama.com/2026/12/223-dot-changes-sim-binding-mandate-again-48-hours/"
+        ]
+      },
+      {
+        "id": "F5",
+        "fact": "Web versions on a laptop or desktop may continue after linking to a SIM-based device; the computer does not need a SIM.",
+        "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348812&reg=48&lang=1",
+        "published": "2026-12-12",
+        "type": "official"
+      },
+      {
+        "id": "F6",
+        "fact": "Stated reason: cybercriminals create accounts with a SIM and then use them without it, making them hard to identify.",
+        "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348812&reg=48&lang=1",
+        "published": "2026-12-12",
+        "type": "official"
+      },
+      {
+        "id": "F7",
+        "fact": "Media name WhatsApp, Telegram and Signal as covered apps; the PIB release itself names no apps.",
+        "source": "https://www.businesstoday.in/technology/photo/new-whatsapp-accounts-need-the-sim-in-the-phone-from-january-1-2027-the-rules-13-month-journey-573767-2026-12-16",
+        "published": "2026-12-16",
+        "type": "reported"
+      }
+    ],
+    "script_trace": {
+      "0": "viral claim posed as a question by Bunny (F4 corrects it)",
+      "1": "F2 (+F1)",
+      "2": "question",
+      "3": "F3",
+      "4": "reaction",
+      "5": "F4",
+      "6": "question",
+      "7": "F5, F6"
+    }
+  },
+  "sources": [
+    {
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348812&reg=48&lang=1",
+      "checked_on": "2026-12-25",
+      "claim": "PIB, Ministry of Communications, 12 Dec 2026: SIM binding by 31 Dec 2026; new accounts only with SIM binding from 1 Jan 2027; existing accounts checked via the app with a graded approach, phased restrictions and possible logout after adequate opportunity; web continues via SIM-based phone; reason: misuse of mobile numbers by cybercriminals."
+    },
+    {
+      "url": "https://www.businesstoday.in/technology/photo/new-whatsapp-accounts-need-the-sim-in-the-phone-from-january-1-2027-the-rules-13-month-journey-573767-2026-12-16",
+      "checked_on": "2026-12-25",
+      "claim": "Business Today, 16 Dec 2026 (independent): original DoT directions 28 Nov 2025; Ministry said on 12 Dec the rule stands; names WhatsApp, Telegram, Signal; new accounts from 1 Jan 2027 only with SIM binding."
+    },
+    {
+      "url": "https://www.medianama.com/2026/12/223-dot-changes-sim-binding-mandate-again-48-hours/",
+      "checked_on": "2026-12-25",
+      "claim": "MediaNama, 14 Dec 2026 (independent): confirms the 12 Dec PIB release content; notes 'adequate opportunity' is not defined; reports the 10 Dec DoT notice was superseded."
+    }
+  ],
+  "caption": "WhatsApp lo SIM lekapothe account potunda? 😳\nOfficial ga Ministry of Communications (PIB, 12 Dec 2026): 1 Jan 2027 nunchi kotha messaging accounts SIM binding tho matrame create avvali.\nIppati accounts ki: app automatic ga SIM check chesthundi. Mundu prompts, tarvata features limit, chivaraki logout avvochu. Entha time ani official ga cheppaledu.\nWeb lo: phone link chesthe chaalu, computer ki SIM avasaram ledu.\nSources: PIB (Ministry of Communications, 12 Dec 2026) https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348812&reg=48&lang=1\nBusiness Today, 16 Dec 2026 https://www.businesstoday.in/technology/photo/new-whatsapp-accounts-need-the-sim-in-the-phone-from-january-1-2027-the-rules-13-month-journey-573767-2026-12-16\nMediaNama, 14 Dec 2026 https://www.medianama.com/2026/12/223-dot-changes-sim-binding-mandate-again-48-hours/\nMee phone lo SIM alert vacchinda? Comment cheyandi 👇",
+  "hashtags": [
+    "#FluneDeals",
+    "#WhatsApp",
+    "#SIMBinding",
+    "#TeluguTech",
+    "#TechNewsIndia"
+  ],
+  "news": {
+    "wow_line": 4,
+    "events": {
+      "phone_in": [
+        0,
+        0.2
+      ],
+      "hold": [
+        1,
+        0.3
+      ],
+      "circle": [
+        3,
+        0.2
+      ],
+      "wow": [
+        4,
+        0.0
+      ],
+      "steps": [
+        5,
+        0.3
+      ],
+      "tip": [
+        7,
+        0.9
+      ]
+    },
+    "cuts": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "source_bar": "Source: PIB, Ministry of Communications, 12 Dec 2026",
+    "scenes": [
+      {
+        "from": 0,
+        "kind": "claim",
+        "chip": "VIRAL CLAIM",
+        "accent": "#ff5e8a",
+        "big": "No SIM =|logged out?",
+        "foot": "Is it true? Let's check the official release"
+      },
+      {
+        "from": 1,
+        "kind": "official",
+        "chip": "OFFICIAL",
+        "accent": "#1f9d63",
+        "src": "Ministry of Communications  |  PIB, 12 Dec 2026",
+        "big": "1 JAN 2027",
+        "body": [
+          "New accounts: only with SIM binding",
+          "Apps named by media: WhatsApp, Telegram, Signal"
+        ]
+      },
+      {
+        "from": 3,
+        "kind": "check",
+        "chip": "EXISTING ACCOUNTS",
+        "accent": "#4285f4",
+        "q": [
+          "Is the registered number's",
+          "SIM in this phone?"
+        ],
+        "answers": [
+          [
+            "Present: OK",
+            true,
+            "#1f9d63"
+          ],
+          [
+            "Missing: prompts",
+            false,
+            "#d93a2b"
+          ]
+        ]
+      },
+      {
+        "from": 5,
+        "kind": "steps",
+        "chip": "WHAT HAPPENS NEXT",
+        "accent": "#ff8a1f",
+        "rows": [
+          [
+            1,
+            "In-app prompts",
+            "#46b57a"
+          ],
+          [
+            2,
+            "Features limited, phase by phase",
+            "#ff8a1f"
+          ],
+          [
+            3,
+            "Logout after adequate opportunity",
+            "#d93a2b"
+          ]
+        ],
+        "note": "The official release does not say how long this takes."
+      },
+      {
+        "from": 7,
+        "kind": "link",
+        "chip": "WEB AND DESKTOP",
+        "accent": "#3ddc97",
+        "foot": "Sources: PIB  |  Business Today  |  MediaNama"
+      }
+    ]
+  },
+  "lines": [
+    {
+      "speaker": "bunny",
+      "tenglish": "Orey! WhatsApp lo SIM lekapothe account logout avthundi ani vinnanu, nijamena?",
+      "telugu": "ఓరేయ్! వాట్సాప్ లో సిమ్ లేకపోతే అకౌంట్ లాగౌట్ అవుతుంది అని విన్నాను, నిజమేనా?"
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "Aagu bro! Ministry of Communications cheppindi: January 1 nunchi kotha accounts ki SIM binding must.",
+      "telugu": "ఆగు బ్రో! మినిస్ట్రీ ఆఫ్ కమ్యూనికేషన్స్ చెప్పింది: జనవరి ఒకటి నుంచి కొత్త అకౌంట్స్ కి సిమ్ బైండింగ్ తప్పనిసరి."
+    },
+    {
+      "speaker": "bunny",
+      "tenglish": "Mari ippati account ki emi avthundi?",
+      "telugu": "మరి ఇప్పటి అకౌంట్ కి ఏమవుతుంది?"
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "App automatic ga nee number SIM phone lo undo ledo check chesthundi.",
+      "telugu": "యాప్ ఆటోమేటిక్ గా నీ నంబర్ సిమ్ ఫోన్ లో ఉందో లేదో చెక్ చేస్తుంది."
+    },
+    {
+      "speaker": "bunny",
+      "tenglish": "Seriously?! SIM lekapothe ventane logout aa?",
+      "telugu": "సీరియస్ గా?! సిమ్ లేకపోతే వెంటనే లాగౌట్ ఆ?"
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "Ventane kaadu. Mundu prompts, tarvata features limit, chivaraki logout avvochu.",
+      "telugu": "వెంటనే కాదు. ముందు ప్రాంప్ట్స్, తర్వాత ఫీచర్స్ లిమిట్, చివరకి లాగౌట్ అవ్వచ్చు."
+    },
+    {
+      "speaker": "bunny",
+      "tenglish": "Mari laptop lo WhatsApp Web?",
+      "telugu": "మరి లాప్టాప్ లో వాట్సాప్ వెబ్?"
+    },
+    {
+      "speaker": "teja",
+      "tenglish": "Phone link chesthe chaalu, computer ki SIM avasaram ledu. Misuse aapadaniki ani Govt cheppindi. FLUNE DEALS follow avvu!",
+      "telugu": "ఫోన్ లింక్ చేస్తే చాలు, కంప్యూటర్ కి సిమ్ అవసరం లేదు. మిస్యూస్ ఆపడానికి అని గవర్నమెంట్ చెప్పింది. ఫ్లూన్ డీల్స్ ఫాలో అవ్వు!"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+name: News Reel build (shadow mode, never publishes)
+# Builds a news Reel from a story file in stories/news/: voices, animation, QC, and hosts the MP4 on the media branch for review.
+# No Instagram secrets are used. It changes no history and cannot publish.
+on:
+  workflow_dispatch:
+    inputs:
+      story: {description: "Story file, e.g. stories/news/2026-12-25-sim-binding.json", required: true}
+permissions:
+  contents: write
+concurrency: news-build-${{ github.event.inputs.story }}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip}
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg libcairo2-dev pkg-config fonts-dejavu-core libsndfile1
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
+      - run: pip install pycairo numpy scipy soundfile librosa "optimum[openvino]" transformers snac
+      - name: Build news Reel (dry run: no history change, nothing published)
+        run: python -m pipeline.daily prepare --dry-run --story "${{ github.event.inputs.story }}"
