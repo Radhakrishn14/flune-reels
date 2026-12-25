@@ -1,0 +1,22 @@
+name: News source probe (read-only)
+# Manual only. No secrets, no schedule, no publishing. Writes logs/news_probe.{json,md}.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: python -m news.probe_sources
+      - run: cat logs/news_probe.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Save results to the repo
+        run: |
+          git config user.name "Radha Krishna"; git config user.email "182123867+Radhakrishn14@users.noreply.github.com"
+          git add logs/news_probe.json logs/news_probe.md
+          git commit -m "News source probe results (read-only)" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
