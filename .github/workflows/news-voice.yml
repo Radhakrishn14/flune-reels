@@ -22,7 +22,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg libcairo2-dev pkg-config fonts-dejavu-core libsndfile1
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
       - run: pip install pycairo numpy scipy soundfile librosa "optimum[openvino]" transformers snac
-      -       - name: "Generate voice samples (no video, nothing published)"
+      - name: "Generate voice samples (no video, nothing published)"
         run: python -m news.voice_samples "${{ github.event.inputs.story }}"
       - name: Save sample links
         run: |
