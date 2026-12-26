@@ -1,6 +1,6 @@
 {
  "story": "news-2026-12-25-sim-binding",
- "video_url": "https://raw.githubusercontent.com/Radhakrishn14/flune-reels/81dd6c26fae57f402a296a3043cda48a5b9017cd/dryrun-2026-12-26-news-2026-12-25-sim-binding.mp4",
+ "video_url": "https://raw.githubusercontent.com/Radhakrishn14/flune-reels/3d2b7a995e236330ed0ee8666706b1dea71697c7/dryrun-2026-12-26-news-2026-12-25-sim-binding.mp4",
  "qc": {
   "video_1080x1920": {
    "ok": true,
@@ -20,11 +20,11 @@
   },
   "duration_25_45": {
    "ok": true,
-   "value": 35.52
+   "value": 38.77
   },
   "size_under_100MB": {
    "ok": true,
-   "value": 18254173
+   "value": 19837103
   },
   "decodes_cleanly": {
    "ok": true,
@@ -36,7 +36,7 @@
   },
   "true_peak_<=-1": {
    "ok": true,
-   "value": -1.4
+   "value": -1.0
   },
   "no_silence_>=1.5s": {
    "ok": true,
@@ -66,7 +66,7 @@
   },
   "music_under_dialogue_>=9LU": {
    "ok": true,
-   "value": 11.9
+   "value": 14.2
   },
   "no_clipped_samples": {
    "ok": true,
