@@ -13,6 +13,7 @@ def main():
     voice = "standin" if standin else (sys.argv[sys.argv.index("--voice") + 1] if "--voice" in sys.argv else "svara")
     if voice == "standin": run(PY, "-m", "pipeline.standin_audio", story, out, cwd=ROOT)
     elif voice == "gemini": run(PY, "-m", "pipeline.gemini_tts", story, out, cwd=ROOT)
+    elif os.environ.get("FLUNE_VOICE") == "eleven": run(PY, "-m", "pipeline.voice_eleven", story, out, cwd=ROOT)
     else: run(PY, "-m", "pipeline.voice_svara", story, out, cwd=ROOT)
     st = json.load(open(story, encoding="utf-8")); files = sorted(glob.glob(out + "/raw/*.wav")); assert len(files) == len(st["lines"]), "audio/line count mismatch"
     man = [{"line": i, "chunk": 0, "who": l["speaker"], "end": ".", "file": f, "text": l["telugu"], "supplied": True} for i, (l, f) in enumerate(zip(st["lines"], files))]
