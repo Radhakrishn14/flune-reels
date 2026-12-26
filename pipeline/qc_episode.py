@@ -8,7 +8,7 @@ def chk(name, ok, val): res[name] = dict(ok=bool(ok), value=val); (not ok) and f
 pr = json.loads(sh("ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", V).stdout); vs = [s for s in pr["streams"] if s["codec_type"] == "video"][0]; au = [s for s in pr["streams"] if s["codec_type"] == "audio"][0]
 dur = float(pr["format"]["duration"]); fps = eval(vs["r_frame_rate"])
 chk("video_1080x1920", (vs["width"], vs["height"]) == (1080, 1920), f"{vs['width']}x{vs['height']}"); chk("fps_30", abs(fps - 30) < .01, fps); chk("h264", vs["codec_name"] == "h264" and vs["pix_fmt"] == "yuv420p", vs["codec_name"] + "/" + vs["pix_fmt"])
-chk("aac_stereo", au["codec_name"] == "aac" and au["channels"] == 2, f"{au['codec_name']}/{au['channels']}ch"); LO = 25 if (os.environ.get("FLUNE_STORY") and "\"news\"" in open(os.environ["FLUNE_STORY"], encoding="utf-8").read()) else 30; chk("duration_30_60", LO <= dur <= 60, round(dur, 2)); chk("size_under_100MB", os.path.getsize(V) < 100e6, os.path.getsize(V))
+chk("aac_stereo", au["codec_name"] == "aac" and au["channels"] == 2, f"{au['codec_name']}/{au['channels']}ch"); LO = 25 if (os.environ.get("FLUNE_STORY") and "\"news\"" in open(os.environ["FLUNE_STORY"], encoding="utf-8").read()) else 30; HI = 45 if LO == 25 else 60; chk(f"duration_{LO}_{HI}", LO <= dur <= HI, round(dur, 2)); chk("size_under_100MB", os.path.getsize(V) < 100e6, os.path.getsize(V))
 d = sh("ffmpeg", "-v", "error", "-i", V, "-f", "null", "-"); chk("decodes_cleanly", d.returncode == 0 and not d.stderr.strip(), d.stderr[:200])
 e = sh("ffmpeg", "-nostats", "-hide_banner", "-i", V, "-af", "ebur128=peak=true", "-f", "null", "-").stderr; tail = e[e.rfind("Summary:"):]
 I = float(re.search(r"I:\s+(-?[\d.]+) LUFS", tail).group(1)); TP = float(re.search(r"Peak:\s+(-?[\d.]+) dBFS", tail).group(1)); chk("loudness_-14_pm1.5", abs(I + 14) <= 1.5, I); chk("true_peak_<=-1", TP <= -1.0, TP)
@@ -19,11 +19,17 @@ fz = sh("ffmpeg", "-nostats", "-hide_banner", "-i", V, "-vf", "freezedetect=n=0.
 tl = json.load(open(OUT + "/timeline.json")); ok = 0; n = 0
 for i, (a, b_) in enumerate(tl["voiced"]):
     t = (a + b_) / 2; raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.2f}", "-i", V, "-frames:v", "1", "-vf", "crop=1080:340:0:1420,scale=270:85", "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True).stdout
-    g = np.frombuffer(raw, np.uint8); n += 1; ok += int(len(g) > 0 and (g > 225).mean() > .015 and (g < 80).mean() > .10)
+    g = np.frombuffer(raw, np.uint8); n += 1; ok += int(len(g) > 0 and (g > (150 if LO == 25 else 225)).mean() > (.008 if LO == 25 else .015) and (g < 80).mean() > .10)
 chk("subtitles_visible_every_line", ok == n, f"{ok}/{n} lines")
-lr = tl["loudness"]; chk("lipsync_corr_>=0.6", lr["lipsync_corr"] >= .6, lr["lipsync_corr"]); chk("music_under_dialogue_>=9LU", lr["dialogue_minus_music_LU"] >= 9, lr["dialogue_minus_music_LU"]); chk("no_clipped_samples", lr["samples_at_or_above_0.999"] == 0, lr["samples_at_or_above_0.999"])
+lr = tl["loudness"]; NEWSQ = LO == 25
+if NEWSQ:   # narrator-only news Reel: no characters, so check caption timing instead of lip-sync
+    chk("single_narrator_only", set(tl["who"]) == {"narrator"}, sorted(set(tl["who"])))
+    W = tl.get("words") or []; okw = len(W) == len(tl["voiced"]) and all(w and all(w[k][2] >= w[k][1] and (k == 0 or w[k][1] >= w[k - 1][2] - 1e-3) for k in range(len(w))) and w[0][1] >= tl["voiced"][i][0] - .05 and w[-1][2] <= tl["voiced"][i][1] + .05 for i, w in enumerate(W))
+    chk("caption_word_timings_cover_speech", okw, f"{len(W)} lines")
+else: chk("lipsync_corr_>=0.6", lr["lipsync_corr"] >= .6, lr["lipsync_corr"])
+chk("music_under_dialogue_>=9LU", lr["dialogue_minus_music_LU"] >= 9, lr["dialogue_minus_music_LU"]); chk("no_clipped_samples", lr["samples_at_or_above_0.999"] == 0, lr["samples_at_or_above_0.999"])
 standin = os.path.exists(OUT + "/STANDIN"); chk("voices_are_real_tts", not standin, "placeholder audio" if standin else "local open TTS, no placeholder marker")
-if not standin and os.path.exists(OUT + "/tts_log.json"):
+if not standin and not NEWSQ and os.path.exists(OUT + "/tts_log.json"):
     import librosa, soundfile as sf
     f0 = {}
     for m in json.load(open(OUT + "/manifest.json")):

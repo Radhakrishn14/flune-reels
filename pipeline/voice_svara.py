@@ -16,9 +16,9 @@ def main(story_path, out):
         ids = [t - 128266 - (k % 7) * 4096 for k, t in enumerate(ids[:n])]; a = torch.tensor(ids).view(-1, 7)
         with torch.no_grad(): return snac.decode([a[:, 0:1].reshape(1, -1), a[:, [1, 4]].reshape(1, -1), a[:, [2, 3, 5, 6]].reshape(1, -1)]).squeeze().numpy()
     for i, l in enumerate(st["lines"]):
-        who = l["speaker"]; text = l["telugu"] + (f" {l['tag']}" if who == "bunny" and l.get("tag") else ""); n = len(l["tenglish"]); ok = False
+        who = l["speaker"]; text = l["telugu"] + (f" {l['tag']}" if who in ("bunny", "narrator") and l.get("tag") else ""); n = len(l["tenglish"]); ok = False
         for attempt in range(4):
-            seed = 1 + attempt * 11 if who == "teja" else None; temp = .5 if who == "teja" else .6
+            seed = 1 + attempt * 11 if who == "teja" else None; temp = .5 if who == "teja" else (.55 if who == "narrator" else .6)
             if seed is not None: torch.manual_seed(seed)
             ids = tok(f"te_male: {text}", return_tensors="pt").input_ids; ids = torch.cat([torch.tensor([[128259]]), ids, torch.tensor([[128009, 128260]])], 1); t0 = time.time()
             try:
@@ -26,7 +26,7 @@ def main(story_path, out):
                 y = decode(g[0][ids.shape[1]:].tolist()); d = len(y) / 24000
                 if not (.03 * n <= d <= .13 * n + 1) or np.abs(y).max() < .02: raise RuntimeError(f"implausible take: {d:.1f}s for {n} chars")
                 raw = f"{out}/svara_raw/{i + 1:02d}_{who}.wav"; sf.write(raw, y, 24000); o = f"{out}/raw/{i + 1:02d}.wav"
-                if who == "bunny": subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-af", "rubberband=tempo=1.15:pitch=1.06:formant=preserved:pitchq=quality", "-ar", "24000", "-ac", "1", o], check=True)
+                if who in ("bunny", "narrator"): subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-af", ("rubberband=tempo=1.12:pitch=1.0:formant=preserved:pitchq=quality" if who == "narrator" else "rubberband=tempo=1.15:pitch=1.06:formant=preserved:pitchq=quality"), "-ar", "24000", "-ac", "1", o], check=True)
                 else: subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-ar", "24000", "-ac", "1", o], check=True)
                 log.append(dict(line=i + 1, who=who, attempt=attempt + 1, seconds=round(d, 2), gen_s=round(time.time() - t0))); ok = True; break
             except Exception as e: log.append(dict(line=i + 1, who=who, attempt=attempt + 1, error=str(e)[:160]))

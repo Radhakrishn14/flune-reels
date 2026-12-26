@@ -1,0 +1,8 @@
+{
+ "status": "failed",
+ "story": "z1",
+ "returncode": 1,
+ "qc_failed": [
+  "no qc.json"
+ ]
+}

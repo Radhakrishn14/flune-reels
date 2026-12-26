@@ -6,7 +6,7 @@ SR, FPS = 48000, 30
 OUT = sys.argv[1]
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 rng = np.random.default_rng(11)
-VOICE = {"bunny": dict(pitch=1.07, tempo=1.04), "teja": dict(pitch=0.80, tempo=0.98)}   # one open model, two characters via formant-preserving pitch
+VOICE = {"bunny": dict(pitch=1.07, tempo=1.04), "teja": dict(pitch=0.80, tempo=0.98), "narrator": dict(pitch=1.0, tempo=1.0)}   # one open model, two characters via formant-preserving pitch
 PROS = {"!": (1.04, 1.04, .22), "?": (1.03, 1.0, .25), "...": (1.0, .93, .40), ".": (1.0, 1.0, .20)}  # pitch x, tempo x, pause after (s)
 
 def ff(*a):
@@ -87,6 +87,19 @@ for i, (s, l) in enumerate(zip(start, L)):
     for k in range(len(sh)):
         f = f0 + k
         if 0 <= f < NF: shape[f] = sh[k]; openn[f] = op[k]; emph[f] = em[k]; spk[f] = i
+
+# ---------- word timings (approximate: character-weighted across the voiced span, each boundary snapped to the nearest energy dip) ----------
+def word_times(y, s0, v0, v1, text):
+    hop = int(.01 * SR); e = np.array([np.sqrt(np.mean(y[k:k + 2 * hop] ** 2) + 1e-12) for k in range(0, max(1, len(y) - 2 * hop), hop)]); ws = text.split(); wts = [len(w) + 1 for w in ws]; tot = sum(wts); acc = 0; b = [v0]
+    for w_ in wts[:-1]:
+        acc += w_; tgt = v0 + (v1 - v0) * acc / tot; k0 = int((tgt - s0 - .09) * 100); k1 = int((tgt - s0 + .09) * 100); k0 = max(0, k0); k1 = min(len(e), max(k0 + 1, k1))
+        b.append(s0 + (k0 + int(np.argmin(e[k0:k1]))) / 100 if k1 > k0 else tgt)
+    b.append(v1); b = [max(b[0], min(b[-1], x)) for x in b]; b = list(np.maximum.accumulate(b))
+    return [[w, round(float(b[n]), 3), round(float(b[n + 1]), 3)] for n, w in enumerate(ws)]
+WORDS = []
+if os.environ.get("FLUNE_STORY"):
+    _st = json.load(open(os.environ["FLUNE_STORY"], encoding="utf-8"))
+    for i, (s_, l_) in enumerate(zip(start, L)): WORDS.append(word_times(l_["y"], s_, voiced[i][0], voiced[i][1], _st["lines"][i]["tenglish"]))
 # sync self-check: best lag between mouth openness and the audio envelope (frames; expect about -1 = deliberate lead)
 env = np.array([np.sqrt(np.mean(dlg[int(f / FPS * SR):int((f + 1) / FPS * SR)] ** 2) + 1e-12) for f in range(NF)]); env /= env.max()
 best = max(range(-4, 5), key=lambda L_: np.corrcoef(np.roll(openn, -L_), env)[0, 1])
@@ -116,7 +129,17 @@ def put(at, x, p=0.0, g=1.0):
     a = int(at * SR); y = pan(x * g, p); n = min(len(y), len(sfx) - a)
     if n > 0 and a >= 0: sfx[a:a + n] += y[:n]
 STORY = json.load(open(os.environ["FLUNE_STORY"], encoding="utf-8")) if os.environ.get("FLUNE_STORY") else None
-if STORY:   # story-driven cues (Episode 02+): cuts and events are placed relative to dialogue lines
+NEWS = STORY.get("news") if STORY else None
+if NEWS:    # news Reel: one narrator, scene changes follow the narration, sound hits land on the spoken cue words
+    sc_ = NEWS["scenes"]; shots = [0.0] + [max(.1, start[s_["from"]] - .12) for s_ in sc_[1:]]
+    def cue_t(name): ln, wd = NEWS["cues"][name]; return next((w[1] for w in WORDS[ln] if wd.lower() in re.sub(r"[^\w]", "", w[0].lower())), start[ln])
+    hits = [0.25] + [b + .02 for b in shots[1:]] + [cue_t(n) for n in NEWS.get("hit_cues", [])]
+    EV = dict(shots=shots, sting=TOTAL - 1.8, hits=[round(h, 3) for h in hits])
+    put(.25, boom(), 0, .8); put(0.0, riser(.25), 0, .5)
+    for k, b in enumerate(shots[1:]): put(b - .2, whoosh(.3), -.5 if k % 2 == 0 else .5, .9); put(b + .02, boom(), 0, .55); put(b + .05, pop(), 0, .8)
+    for n in NEWS.get("hit_cues", []): put(cue_t(n) - .5, riser(.5), 0, .5); put(cue_t(n), pop(), 0, 1.0); put(cue_t(n) + .05, ding(1568), 0, .5)
+    put(EV["sting"] - .5, riser(.5), 0, .7); put(EV["sting"], sting(), 0, .9); put(EV["sting"], boom(), 0, .8)
+elif STORY:   # story-driven cues (Episode 02+): cuts and events are placed relative to dialogue lines
     cuts = STORY.get("cuts", [0]); shots = [0.0] + [max(.1, start[c] - .12) for c in cuts if c > 0]
     EV = {k: start[li] + off for k, (li, off) in STORY["events"].items()}; EV["shots"] = shots; EV["sting"] = TOTAL - 1.25
     for k, b in enumerate(shots[1:]): put(b - .22, whoosh(), -.5 if k % 2 == 0 else .5, .9)
@@ -137,7 +160,7 @@ else:
     put(EV["sting"], sting(), 0, .7)
 
 # ---------- music (original, synthesized) ----------
-mus = np.zeros((N, 2), np.float32); beat = 60 / 100
+mus = np.zeros((N, 2), np.float32); beat = 60 / (118 if NEWS else 100)
 def note(f, d, dec, h=.25): x = tt(d); return ((np.sin(2 * np.pi * f * x) + h * np.sin(4 * np.pi * f * x)) * np.exp(-x * dec) * np.minimum(1, x * 150)).astype(np.float32)
 chords = [(220, 261.6, 329.6), (174.6, 220, 261.6), (261.6, 329.6, 392), (196, 246.9, 293.7)]
 b = 0
@@ -174,5 +197,5 @@ report["master"] = loud(f"{OUT}/master.wav"); fm = sf.read(f"{OUT}/master.wav")[
 report["stem_lufs"] = {k: loud(f"{OUT}/stem_{k}.wav")["I"] for k in ("dialogue",)}; report["stem_lufs"]["music_ducked"] = loud(f"{OUT}/stem_music_ducked.wav")["I"]
 report["dialogue_minus_music_LU"] = round(report["stem_lufs"]["dialogue"] - report["stem_lufs"]["music_ducked"], 1)
 report["total_seconds"] = round(TOTAL, 2)
-json.dump(dict(fps=FPS, total=TOTAL, frames=NF, start=start, voiced=voiced, speaker=spk, shape=shape, open=[round(float(x), 3) for x in openn], emph=[round(float(x), 3) for x in emph], events=EV, who=[l["who"] for l in L], loudness=report), open(f"{OUT}/timeline.json", "w"))
+json.dump(dict(fps=FPS, total=TOTAL, frames=NF, start=start, voiced=voiced, speaker=spk, shape=shape, open=[round(float(x), 3) for x in openn], emph=[round(float(x), 3) for x in emph], events=EV, who=[l["who"] for l in L], words=WORDS, loudness=report), open(f"{OUT}/timeline.json", "w"))
 print(json.dumps(report, indent=1))

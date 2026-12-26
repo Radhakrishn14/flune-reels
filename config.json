@@ -15,7 +15,8 @@
   },
   "characters": {
     "bunny": "The Student",
-    "teja": "The Tech Expert Friend"
+    "teja": "The Tech Expert Friend",
+    "narrator": "Single narrator (news Reels)"
   },
   "never_republish": {
     "permalinks": [

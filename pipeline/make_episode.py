@@ -19,6 +19,6 @@ def main():
     json.dump(man, open(out + "/manifest.json", "w"), ensure_ascii=False, indent=1)
     env = dict(os.environ, FLUNE_STORY=story)
     run(PY, ROOT + "/studio/v2/audio_v2.py", out, env=env)
-    run(PY, ROOT + "/studio/v3/render_v3.py", out, ROOT + "/assets/flune_icon.png", out + "/episode.mp4", env=env)
+    run(PY, ROOT + ("/studio/v4/render_news.py" if "news" in st else "/studio/v3/render_v3.py"), out, ROOT + "/assets/flune_icon.png", out + "/episode.mp4", env=env)
     run(PY, ROOT + "/pipeline/qc_episode.py", out + "/episode.mp4", out, env=env)
 if __name__ == "__main__": main()

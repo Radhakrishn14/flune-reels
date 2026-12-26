@@ -22,16 +22,10 @@ def resolve(story):
 
 
 def resolve_news(s):
-    """News Reels: 6-10 lines alternating Bunny (asks) / Teja (explains). Scenes, cuts and events come from the story's own "news" block."""
-    n = len(s["lines"]); assert 6 <= n <= 10, "news Reels use 6-10 lines"; nw = s["news"]; wow = nw["wow_line"]
+    """News Reels: ONE narrator voice, NO characters. Scenes, cues and sound hits come from the story's own "news" block."""
+    n = len(s["lines"]); assert 5 <= n <= 10, "news Reels use 5-10 narration lines"
     for i, l in enumerate(s["lines"]):
-        assert l["speaker"] == ("bunny" if i % 2 == 0 else "teja"), f"line {i}: Bunny asks on even lines, Teja explains on odd lines"
-        if l["speaker"] == "bunny":
-            bm, ba = ("panic", "head") if i == 0 else (("shock", "wow") if i == wow else ("curious", "hold")); tm, ta = "happy", "rest"
-            l.setdefault("tag", {0: "<fear>", wow: "<happy>"}.get(i, ""))
-        else:
-            tm, ta = ("happy", "present") if i == n - 1 else ("proud", "explain"); bm, ba = ("happy", "cheer") if i == n - 1 else ("curious", "rest")
-        l["bunny"] = {"mood": bm, "arms": ba}; l["teja"] = {"mood": tm, "arms": ta}
+        assert l["speaker"] == "narrator", f"line {i}: news Reels use the single narrator voice only"
         l.setdefault("telugu", l.get("tts", "")); l["tts"] = l["telugu"]
-    s["events"] = nw["events"]; s["cuts"] = nw["cuts"]; s["voices"] = {"bunny": "svara te_male", "teja": "svara te_male"}
+    s["events"] = {}; s["cuts"] = []; s["voices"] = {"narrator": "svara te_male, tempo 1.12"}
     return s
