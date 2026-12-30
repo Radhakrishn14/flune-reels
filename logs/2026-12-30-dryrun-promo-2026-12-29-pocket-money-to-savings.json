@@ -1,0 +1,87 @@
+{
+ "story": "promo-2026-12-29-pocket-money-to-savings",
+ "video_url": "https://raw.githubusercontent.com/Radhakrishn14/flune-reels/50b4a0033f87df06585b77c13d7bf12b07297f38/dryrun-2026-12-30-promo-2026-12-29-pocket-money-to-savings.mp4",
+ "qc": {
+  "video_1080x1920": {
+   "ok": true,
+   "value": "1080x1920"
+  },
+  "fps_30": {
+   "ok": true,
+   "value": 30.0
+  },
+  "h264": {
+   "ok": true,
+   "value": "h264/yuv420p"
+  },
+  "aac_stereo": {
+   "ok": true,
+   "value": "aac/2ch"
+  },
+  "duration_20_45": {
+   "ok": true,
+   "value": 23.55
+  },
+  "size_under_100MB": {
+   "ok": true,
+   "value": 11693805
+  },
+  "decodes_cleanly": {
+   "ok": true,
+   "value": ""
+  },
+  "loudness_-14_pm1.5": {
+   "ok": true,
+   "value": -14.0
+  },
+  "true_peak_<=-1": {
+   "ok": true,
+   "value": -1.4
+  },
+  "no_silence_>=1.5s": {
+   "ok": true,
+   "value": []
+  },
+  "no_black_scenes": {
+   "ok": true,
+   "value": []
+  },
+  "no_frozen_video_2.5s": {
+   "ok": true,
+   "value": []
+  },
+  "subtitles_visible_every_line": {
+   "ok": true,
+   "value": "6/6 lines"
+  },
+  "single_narrator_only": {
+   "ok": true,
+   "value": [
+    "narrator"
+   ]
+  },
+  "caption_word_timings_cover_speech": {
+   "ok": true,
+   "value": "6 lines"
+  },
+  "music_under_dialogue_>=9LU": {
+   "ok": true,
+   "value": 14.4
+  },
+  "no_clipped_samples": {
+   "ok": true,
+   "value": 0
+  },
+  "voices_are_real_tts": {
+   "ok": true,
+   "value": "local open TTS, no placeholder marker"
+  },
+  "each_line_duration_plausible_for_text": {
+   "ok": true,
+   "value": []
+  },
+  "_note": "Automated checks only. Telugu pronunciation/naturalness need a human listen.",
+  "passed": true,
+  "failed": []
+ }
+}
