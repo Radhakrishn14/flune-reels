@@ -147,8 +147,62 @@ def scene_outro(c, T, t, acc):
         q = T - (TOTAL - 1.8); glow(c, 540, 760, 700 * ease(q * 1.6), PAL["orange"], .45)
         for n in range(24): a = n * math.pi / 12 + q; r0 = 140 + 520 * ease(q * 1.4); c.move_to(540 + math.cos(a) * r0, 760 + math.sin(a) * r0); c.line_to(540 + math.cos(a) * (r0 + 200), 760 + math.sin(a) * (r0 + 200)); c.set_source_rgba(*rgb(PAL["yellow"], .5 * (1 - ease(q * .9)))); c.set_line_width(6); c.stroke()
         c.save(); c.translate(540, 700); S(c, pop(q * 2.6)); ell_(c, 0, 0, 215, PAL["yellow"]); icon(c, 0, 0, 205); c.restore()
-        txt(c, "FLUNE DEALS", 540, 1060, 120, "#ffffff", 14, min(1, q * 3)); txt(c, "VERIFIED NEWS IN TENGLISH", 540, 1130, 42, PAL["yellow"], a=min(1, (q - .2) * 3)); txt(c, "FOLLOW FOR THE REAL STORY", 540, 1200, 50, "#ffffff", a=min(1, (q - .4) * 3))
-SCENES = dict(claim=scene_claim, official=scene_official, check=scene_check, steps=scene_steps, unknown=scene_unknown, link=scene_link, outro=scene_outro)
+        txt(c, "FLUNE DEALS", 540, 1060, 120, "#ffffff", 14, min(1, q * 3)); txt(c, NEWS.get("sting_sub", "VERIFIED NEWS IN TENGLISH"), 540, 1130, 42, PAL["yellow"], a=min(1, (q - .2) * 3)); txt(c, NEWS.get("sting_cta", "FOLLOW FOR THE REAL STORY"), 540, 1200, 50, "#ffffff", a=min(1, (q - .4) * 3))
+
+# ---------- money / book promo scenes ----------
+def coin(c, x, y, r, a=1):
+    ell_(c, x, y, r, "#b8860b", a); ell_(c, x, y, r * .86, PAL["yellow"], a); txt(c, "₹", x, y + r * .3, r * 1.0, "#8a5a00", a=a)
+def scene_wallet(c, T, t, acc):
+    tag(c, "MONTH END", 540, 290, PAL["pink"], 44, -.03, pop(t * 4))
+    c.save(); c.translate(540, 900); c.rotate(-.04 + .02 * math.sin(T * 2)); S(c, pop(t * 3))
+    card(c, -300, -170, 600, 380, "#7a3f17", 40); rr(c, -300, -170, 600, 130, 40); c.set_source_rgba(*rgb("#a8581f")); c.fill(); card(c, 130, -40, 190, 110, "#5c2d0e", 30, 1, False); ell_(c, 190, 15, 22, PAL["yellow"])
+    c.restore()
+    for n in range(5):                                                                                                    # coins fly out and the wallet stays empty
+        p = ((t * .55 + n / 5) % 1); x = 540 + (n - 2) * 140 + 60 * math.sin(n * 2 + t); y = 780 - 380 * ease(p); coin(c, x, y, 38, max(0, 1 - p * 1.3))
+    k = pop((t - .6) * 3.5); c.save(); c.translate(540, 1250); S(c, k); txt(c, "MONEY GONE", 0, 0, 130, "#ffffff", 14); txt(c, "ALREADY?", 0, 130, 150, PAL["red"], 14); c.restore()
+def scene_expenses(c, T, t, acc):
+    txt(c, "WHERE DID IT GO?", 540, 330, fit(c, "WHERE DID IT GO?", 90, 980), "#ffffff", 10, min(1, t * 3))
+    c.save(); card(c, 140, 420, 800, 140, "#0c1030", 30); txt(c, "POCKET MONEY", 540, 480, 38, PAL["ice"]); left = 1 - .8 * sm((t - .4) / 4.0)
+    rr(c, 190, 505, 700, 34, 17); c.set_source_rgba(1, 1, 1, .15); c.fill(); rr(c, 190, 505, max(10, 700 * left), 34, 17); c.set_source_rgba(*rgb(PAL["green"] if left > .5 else (PAL["yellow"] if left > .3 else PAL["red"]))); c.fill(); c.restore()
+    for n, (lab, col) in enumerate((("TEA", PAL["orange"]), ("FOOD DELIVERY", PAL["pink"]), ("AUTO", PAL["ice"]))):
+        u = pop((t - .5 - n * .55) * 3.2)
+        if u > 0:
+            c.save(); c.translate(540 + (1 - min(1, u)) * 700, 740 + n * 210); card(c, -400, -75, 800, 150, "#151c58", 36); ell_(c, -310, 0, 48, col)
+            txt(c, lab, -230, 16, fit(c, lab, 56, 420), "#ffffff", center=False); coin(c, 330, 0, 44); c.restore()
+    if t > 2.4: txt(c, "SMALL SPENDS ADD UP", 540, 1420, 62, PAL["yellow"], 8, min(1, (t - 2.4) * 3))
+def scene_budget(c, T, t, acc):
+    tag(c, "BUDGET FIRST", 540, 290, PAL["green"], 46, -.02, pop(t * 4))
+    c.save(); c.translate(540, 880); c.rotate(.02); S(c, pop(t * 3)); card(c, -380, -420, 760, 840, "#fff7e0", 36); rr(c, -380, -420, 760, 110, 36); c.set_source_rgba(*rgb(PAL["orange"])); c.fill()
+    txt(c, "MY BUDGET", 0, -345, 66, "#ffffff", 0)
+    for n, (lab, col, fill) in enumerate((("NEEDS", PAL["ice"], .6), ("SAVINGS", PAL["green"], .45), ("FUN", PAL["pink"], .3))):
+        y = -190 + n * 210; u = sm((t - .6 - n * .6) / 1.0); txt(c, lab, -330, y, 50, "#1b1530", center=False); rr(c, -330, y + 30, 660, 44, 22); c.set_source_rgba(0, 0, 0, .12); c.fill(); rr(c, -330, y + 30, max(14, 660 * fill * u), 44, 22); c.set_source_rgba(*rgb(col)); c.fill()
+        if u > .98: c.save(); c.translate(300, y - 14); tick(c, 0, 0, True, PAL["green"], .55); c.restore()
+    c.restore()
+    txt(c, "PLAN BEFORE YOU SPEND", 540, 1440, fit(c, "PLAN BEFORE YOU SPEND", 64, 960), PAL["yellow"], 8, min(1, (t - 1.5) * 3))
+def scene_piggy(c, T, t, acc):
+    txt(c, "SAVE SMALL", 540, 330, 120, "#ffffff", 12, min(1, t * 3)); txt(c, "START TODAY", 540, 450, 100, PAL["yellow"], 10, min(1, (t - .2) * 3))
+    bob = 6 * math.sin(T * 6) * (1 if int(t * 1.6) != int(t * 1.6 + .01) else 0); c.save(); c.translate(540, 1000 + bob); S(c, pop(t * 3))
+    for dx in (-130, 130): rr(c, dx - 38, 150, 76, 130, 24); c.set_source_rgba(*rgb("#e8486f")); c.fill()
+    c.save(); c.scale(1, .82); ell_(c, 0, 0, 330, PAL["pink"]); c.restore(); poly(c, [(-170, -200), (-90, -330), (-40, -190)], "#e8486f"); poly(c, [(170, -200), (90, -330), (40, -190)], "#e8486f")
+    card(c, 270, -60, 130, 120, "#e8486f", 50, 1, False); ell_(c, 335, -10, 12, "#7a1530"); ell_(c, 335, 25, 12, "#7a1530"); ell_(c, 180, -120, 18, "#1b1530"); rr(c, -90, -250, 190, 26, 13); c.set_source_rgba(*rgb("#7a1530")); c.fill(); c.restore()
+    for n in range(6):                                                                                                    # coins drop through the slot
+        p = ((t * .7 + n / 6) % 1); y = 560 + 340 * p; coin(c, 540 + 5 * math.sin(n), y, 44, 1 if y < 880 else max(0, 1 - (y - 880) / 20))
+def scene_book(c, T, t, acc):
+    glow(c, 540, 900, 600, PAL["yellow"], .25 * min(1, t * 2))
+    c.save(); c.translate(540, 900); c.rotate(-.05 + .02 * math.sin(T * 1.6)); S(c, pop(t * 2.6) * (1 + .02 * math.sin(T * 2)))
+    card(c, -300, -440, 640, 880, "#0b1a52", 26); rr(c, -300, -440, 70, 880, 26); c.set_source_rgba(*rgb("#07113a")); c.fill(); rr(c, -280, -420, 600, 840, 18); c.set_line_width(6); c.set_source_rgba(*rgb(PAL["yellow"], .8)); c.stroke()
+    for n, (lab, sz, col, y) in enumerate((("POCKET", 108, "#ffffff", -230), ("MONEY", 118, PAL["yellow"], -110), ("TO", 70, PAL["ice"], -20), ("SAVINGS", 104, PAL["green"], 90))): txt(c, lab, 20, y, sz, col, 8)
+    for k in range(5): coin(c, -150 + k * 85, 250 - 20 * math.sin(T * 3 + k), 36)
+    txt(c, "FOR STUDENTS", 20, 380, 50, "#ffffff"); c.restore()
+    txt(c, "KINDLE BOOK", 540, 1400, 70, PAL["yellow"], 8, min(1, (t - .4) * 3))
+def scene_cta(c, T, t, acc):
+    if T >= TOTAL - 1.8: return scene_outro(c, T, t, acc)
+    c.save(); c.translate(540, 700); S(c, pop(t * 3)); card(c, -400, -150, 800, 300, "#ffffff", 70); poly(c, [(-120, 150), (-40, 150), (-160, 240)], "#ffffff"); txt(c, "LINK", 0, 50, 170, "#1b1530"); c.restore()
+    txt(c, "COMMENT", 540, 1060, 120, "#ffffff", 12, min(1, (t - .3) * 3)); txt(c, "\"LINK\"", 540, 1190, 120, PAL["yellow"], 12, min(1, (t - .5) * 3))
+    for n in range(3):
+        y = 1250 + n * 45 + 12 * math.sin(T * 6 - n); a = .4 + .6 * (1 if n == int(T * 3) % 3 else .3); c.save(); c.translate(540, y); poly(c, [(-60, -20), (60, -20), (0, 30)], PAL["orange"], a); c.restore()
+    txt(c, "I'LL SEND IT TO YOUR DM", 540, 1410, fit(c, "I'LL SEND IT TO YOUR DM", 52, 940), PAL["ice"], 6, min(1, (t - 1) * 3))
+SCENES = dict(wallet=scene_wallet, expenses=scene_expenses, budget=scene_budget, piggy=scene_piggy, book=scene_book, cta=scene_cta, claim=scene_claim, official=scene_official, check=scene_check, steps=scene_steps, unknown=scene_unknown, link=scene_link, outro=scene_outro)
 
 # ---------- overlays: brand bug, progress, kinetic captions, source bar ----------
 def captions(c, T):
@@ -169,8 +223,7 @@ def captions(c, T):
         k = g0 + n; on = k == cur; key = re.sub(r"[^\w]", "", wd.lower()) in emph; col = PAL["yellow"] if on else (PAL["orange"] if key else "#ffffff"); a = 1 if k <= cur else .35
         sc = 1 + (.14 * max(0, 1 - (T - t0) * 7) if on else 0) + (.06 if key and k <= cur else 0); wx = tw(c, wd, FS); c.save(); c.translate(x + wx / 2, 1590); S(c, sc); txt(c, wd, 0, 0, FS, col, 14, a); c.restore(); x += wx + GAP(FS)
 def overlays(c, T):
-    icon(c, 92, 100, 46); txt(c, "FLUNE DEALS", 160, 114, 34, "#ffffff", 8, center=False); txt(c, "VERIFIED NEWS", W - 60, 114, 28, PAL["yellow"], 6, center=False) if False else None
-    w_ = tw(c, "VERIFIED NEWS", 28); txt(c, "VERIFIED NEWS", W - 50 - w_, 112, 28, PAL["yellow"], 6, center=False)
+    icon(c, 92, 100, 46); txt(c, "FLUNE DEALS", 160, 114, 34, "#ffffff", 8, center=False);     BADGE = NEWS.get("badge", "VERIFIED NEWS"); w_ = tw(c, BADGE, 28); txt(c, BADGE, W - 50 - w_, 112, 28, PAL["yellow"], 6, center=False)
     c.rectangle(0, 0, W * T / TOTAL, 8); c.set_source_rgba(*rgb(PAL["orange"])); c.fill()
     c.save(); card(c, 40, 1745, 1000, 96, "#0a0820", 30, .85, False); sb = NEWS["source_bar"] if T < TOTAL - 1.8 else NEWS["source_end"]; txt(c, sb, 540, 1805, fit(c, sb, 36, 940), "#ffffff"); c.restore()
     txt(c, "Animated illustration", 54, 1700, 26, "#9aa3d6", center=False)

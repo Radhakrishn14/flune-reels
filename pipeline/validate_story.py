@@ -15,7 +15,7 @@ def problems(story):
     for l in story.get("lines", []):
         if l.get("speaker") not in CFG["characters"]: p.append(f"unknown speaker {l.get('speaker')}")
         if not l.get("tenglish"): p.append("empty line")
-    if story.get("lines") and story["lines"][-1].get("tenglish", "").find("FLUNE DEALS") < 0 and not any("FLUNE DEALS" in l.get("tenglish","") for l in story["lines"][-3:]):
+    if story.get("kind") != "promo" and story.get("lines") and story["lines"][-1].get("tenglish", "").find("FLUNE DEALS") < 0 and not any("FLUNE DEALS" in l.get("tenglish","") for l in story["lines"][-3:]):
         p.append("ending needs a FLUNE DEALS follow reminder")
     return p
 

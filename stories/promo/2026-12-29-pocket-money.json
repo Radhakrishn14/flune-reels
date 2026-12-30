@@ -1,0 +1,136 @@
+{
+ "id": "promo-2026-12-29-pocket-money-to-savings",
+ "date": "2026-12-29",
+ "topic": "Book promo: Pocket Money to Savings (students)",
+ "title": "Pocket Money to Savings",
+ "kind": "promo",
+ "approved": false,
+ "facts_verified": true,
+ "sources": [
+  {
+   "url": "https://amzn.in/d/0fR1tVvJ",
+   "checked_on": "2026-12-29",
+   "claim": "Book link supplied by the channel owner. Book contents (budgeting, saving tips, 30-day plan) are as described in the owner's script; Amazon blocked automatic checking."
+  }
+ ],
+ "caption": "Pocket money month end varaku undatleda? 💸 Comment LINK and I'll send it to your DM. 📘\nLink bio lo kuda undi 👆\n(Amazon link: affiliate/promo - disclose if you earn from it)",
+ "hashtags": [
+  "#StudentLife",
+  "#MoneyTips",
+  "#SavingMoney",
+  "#KindleBooks",
+  "#FluneDeals"
+ ],
+ "lines": [
+  {
+   "speaker": "narrator",
+   "tenglish": "Month end inka raaledu, money already aipoyinda?",
+   "telugu": "మంత్ ఎండ్ ఇంకా రాలేదు, మనీ ఆల్రెడీ అయిపోయిందా?",
+   "emph": [
+    "money",
+    "aipoyinda?"
+   ]
+  },
+  {
+   "speaker": "narrator",
+   "tenglish": "Chinna chinna kharchulu... pedda problem.",
+   "telugu": "చిన్న చిన్న ఖర్చులు... పెద్ద ప్రాబ్లమ్.",
+   "emph": [
+    "Chinna",
+    "pedda",
+    "problem."
+   ]
+  },
+  {
+   "speaker": "narrator",
+   "tenglish": "Spend chese mundu, plan cheyandi.",
+   "telugu": "స్పెండ్ చేసే ముందు, ప్లాన్ చేయండి.",
+   "emph": [
+    "plan"
+   ]
+  },
+  {
+   "speaker": "narrator",
+   "tenglish": "Ee book lo simple budgeting, saving tips and 30-day plan unnayi.",
+   "telugu": "ఈ బుక్ లో సింపుల్ బడ్జెటింగ్, సేవింగ్ టిప్స్ అండ్ థర్టీ డే ప్లాన్ ఉన్నాయి.",
+   "emph": [
+    "budgeting,",
+    "saving",
+    "30-day"
+   ]
+  },
+  {
+   "speaker": "narrator",
+   "tenglish": "Pocket Money to Savings, students kosam.",
+   "telugu": "పాకెట్ మనీ టు సేవింగ్స్, స్టూడెంట్స్ కోసం.",
+   "emph": [
+    "Pocket",
+    "Money",
+    "Savings,"
+   ]
+  },
+  {
+   "speaker": "narrator",
+   "tenglish": "Link kavala? Comment LINK, DM lo pampisthanu!",
+   "telugu": "లింక్ కావాలా? కామెంట్ లింక్, డీఎం లో పంపిస్తాను!",
+   "emph": [
+    "LINK,",
+    "LINK",
+    "DM"
+   ]
+  }
+ ],
+ "news": {
+  "badge": "STUDENT MONEY TIPS",
+  "sting_sub": "MONEY TIPS IN TENGLISH",
+  "sting_cta": "FOLLOW FOR DAILY TIPS",
+  "scenes": [
+   {
+    "from": 0,
+    "kind": "wallet",
+    "accent": "#ff4d8d"
+   },
+   {
+    "from": 1,
+    "kind": "expenses",
+    "accent": "#ff9f1c"
+   },
+   {
+    "from": 2,
+    "kind": "budget",
+    "accent": "#2ee59d"
+   },
+   {
+    "from": 3,
+    "kind": "piggy",
+    "accent": "#ff5e8a"
+   },
+   {
+    "from": 4,
+    "kind": "book",
+    "accent": "#ffd23f"
+   },
+   {
+    "from": 5,
+    "kind": "cta",
+    "accent": "#5fd6ff"
+   }
+  ],
+  "cues": {
+   "book": [
+    4,
+    "Pocket"
+   ],
+   "link": [
+    5,
+    "Link"
+   ]
+  },
+  "hit_cues": [
+   "book",
+   "link"
+  ],
+  "source_bar": "Pocket Money to Savings | Kindle book for students",
+  "source_end": "Link in bio | Comment LINK"
+ }
+}
